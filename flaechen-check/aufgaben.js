@@ -723,11 +723,11 @@ function validNr(n) {
   return (3 * +s[0] + 7 * +s[1] + +s[2]) % 10 === 0;
 }
 const ALL_NRS = Array.from({ length: 900 }, (_, i) => i + 100).filter(validNr);
-function randomNrs(count) {
-  const pool = ALL_NRS.slice();
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  return pool.slice(0, Math.min(count, pool.length)).sort((a, b) => a - b);
-}
+/* Seit 3.12.2026 (Malte): Nummer folgt aus dem Platz in der alphabetischen Klassenliste – auch ohne Notiz wiederzufinden.
+   Die ersten zwei Ziffern minus 10 = Platz (Platz 7 → 17x, Platz 23 → 33x); die letzte Ziffer ist die Prüfziffer (fängt Tippfehler ab). */
+const nrFuerPlatz = p => { const a = (10 + p) * 10; for (let d = 0; d < 10; d++) if (validNr(a + d)) return a + d; };
+const platzVonNr = n => Math.floor(n / 10) - 10;
+function randomNrs(count) { return Array.from({ length: Math.min(count, 89) }, (_, i) => nrFuerPlatz(i + 1)); }
 
 /* ---------- Übungsstatistik (bleibt auf dem Schülergerät, bis sie per QR gezeigt wird) ----------
    { dev, rounds, drills, tasks, correct, days: ['2026-10-18', …], minutes, last } */
