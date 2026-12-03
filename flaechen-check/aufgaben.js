@@ -719,15 +719,17 @@ function validCode(c) { return /^\d{5}$/.test(c) && codeCheckDigit(c.slice(0, 4)
    und fängt Zahlendreher und einzelne Tippfehler ab. Die Nummer verrät nichts über die Klassenliste. */
 function validNr(n) {
   const s = String(n).trim();
-  if (!/^[1-9]\d\d$/.test(s)) return false;
+  if (/^[1-9]\d{4}$/.test(s)) return (3 * +s[0] + 7 * +s[1] + 3 * +s[2] + 7 * +s[3] + +s[4]) % 10 === 0;   // seit 3.12.2026: 26 · Platz · Prüfziffer
+  if (!/^[1-9]\d\d$/.test(s)) return false;                                                               // alte 3-stellige Nummern bleiben gültig
   return (3 * +s[0] + 7 * +s[1] + +s[2]) % 10 === 0;
 }
 const ALL_NRS = Array.from({ length: 900 }, (_, i) => i + 100).filter(validNr);
-/* Seit 3.12.2026 (Malte): Nummer folgt aus dem Platz in der alphabetischen Klassenliste – auch ohne Notiz wiederzufinden.
-   Die ersten zwei Ziffern minus 10 = Platz (Platz 7 → 17x, Platz 23 → 33x); die letzte Ziffer ist die Prüfziffer (fängt Tippfehler ab). */
-const nrFuerPlatz = p => { const a = (10 + p) * 10; for (let d = 0; d < 10; d++) if (validNr(a + d)) return a + d; };
-const platzVonNr = n => Math.floor(n / 10) - 10;
-function randomNrs(count) { return Array.from({ length: Math.min(count, 89) }, (_, i) => nrFuerPlatz(i + 1)); }
+/* Seit 3.12.2026 (Malte): Nummer = 26 (Schuljahr 26/27) · Platz in der NACH VORNAMEN sortierten Klassenliste (2 Ziffern) · Prüfziffer.
+   Beispiel Platz 7 → 2607x. Ziffern 3 und 4 = Platz. Die Schüler kennen die Vornamen-Reihenfolge nicht, die Prüfziffer fängt Tippfehler ab. */
+const NR_JAHR = 26;
+const nrFuerPlatz = p => { const a = (NR_JAHR * 100 + p) * 10; for (let d = 0; d < 10; d++) if (validNr(a + d)) return a + d; };
+const platzVonNr = n => n >= 10000 ? Math.floor(n / 10) % 100 : Math.floor(n / 10) - 10;
+function randomNrs(count) { return Array.from({ length: Math.min(count, 99) }, (_, i) => nrFuerPlatz(i + 1)); }
 
 /* ---------- Übungsstatistik (bleibt auf dem Schülergerät, bis sie per QR gezeigt wird) ----------
    { dev, rounds, drills, tasks, correct, days: ['2026-10-18', …], minutes, last } */
@@ -749,7 +751,7 @@ function decPractice(s) {
 const SALT = 'Hoeri-Flaechen';
 /* Stand der Aufgaben: bei jeder Änderung an Generatoren/SLOTS erhöhen (und ?v= in index.html/lehrer.html anpassen).
    Steckt im Ergebnis-Code, damit die Lehrerseite merkt, wenn ein Schülergerät eine andere Fassung hatte. */
-const APPV = '20261127f';
+const APPV = '20261203b';
 const sig = s => hash32(SALT + '|' + s).toString(36).toUpperCase().padStart(7, '0').slice(-5);
 function encAnswers(answers) {
   return answers.map(a => !a ? '' : a.k != null ? '#' + a.k : [a.a1 || '', a.a2 || ''].map(x => encodeURIComponent(String(x).trim()).replace(/!/g, '%21').replace(/~/g, '%7E')).join('~')).join('!');
@@ -788,7 +790,7 @@ function makeShortCode(code, nr, tabs, grades) {
   return `${nr}-${g}-${tabs}-${sig(`S|${code}|${nr}|${g}|${tabs}`)}`;
 }
 function parseShortCode(txt, code) {
-  const m = String(txt).trim().toUpperCase().replace(/\s/g, '').match(new RegExp(`^(\\d{3})-([012]{${TEST.length}})-(\\d{1,3})-([0-9A-Z]{5})$`));
+  const m = String(txt).trim().toUpperCase().replace(/\s/g, '').match(new RegExp(`^(\\d{3}|\\d{5})-([012]{${TEST.length}})-(\\d{1,3})-([0-9A-Z]{5})$`));
   if (!m) return null;
   const [, nr, g, tabs, s] = m;
   return { nr: +nr, grades: [...g].map(Number), tabs: +tabs, valid: sig(`S|${code}|${+nr}|${g}|${+tabs}`) === s };

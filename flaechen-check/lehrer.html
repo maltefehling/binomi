@@ -47,7 +47,7 @@
   <div class="scanwrap" style="margin-top:10px"><video id="video" playsinline muted class="hidden"></video></div>
   <canvas id="canvas" class="hidden"></canvas>
   <div id="collectCount" class="counter"></div>
-  <label for="inShort">Oder Code von Hand eingeben (z. B. 417-222120222202-0-K3F9A)</label>
+  <label for="inShort">Oder Code von Hand eingeben (z. B. 26073-222120222202-0-K3F9A)</label>
   <div class="row"><input id="inShort" class="field" style="width:16em;font-size:1.05rem;letter-spacing:0" autocomplete="off"><button id="btnShort">Übernehmen</button></div>
 </div>
 
@@ -85,7 +85,7 @@
 
 <script src="lib/qrcode.js"></script>
 <script src="lib/jsQR.js"></script>
-<script src="aufgaben.js?v=20261203a"></script>
+<script src="aufgaben.js?v=20261203b"></script>
 <script>
 "use strict";
 const LKEY = 'flaechencheck.lehrer';
@@ -143,11 +143,11 @@ function renderNrBox(t) {
   if (!t) { $('nrBox').innerHTML = ''; return; }
   $('nrBox').innerHTML = t.numbers && t.numbers.length
     ? `${nrNotice ? `<div class="reminder" style="margin-top:10px">${nrNotice} <button id="nrNoticeOk" style="margin-left:6px">Verstanden</button></div>` : ''}<details style="margin-top:10px" ${pendingNames || nrNotice ? 'open' : ''}><summary><b>Flächen-Check-Nummern dieser Klasse (${t.numbers.length})</b></summary>
-        <div class="nrgrid">${t.numbers.map(n => `<span>${n}<small class="muted"> · Platz ${platzVonNr(n)}</small></span>`).join('')}</div><p class="muted" style="margin:.3rem 0"><small>Nummer wiederfinden: <b>erste zwei Ziffern minus 10 = Platz in der alphabetischen Klassenliste</b> (z. B. 178 → Platz 7).</small></p>
+        <div class="nrgrid">${t.numbers.map(n => `<span>${n}<small class="muted"> · Platz ${platzVonNr(n)}</small></span>`).join('')}</div><p class="muted" style="margin:.3rem 0"><small>Nummer wiederfinden: <b>Ziffern 3 und 4 = Platz in der nach Vornamen sortierten Klassenliste</b> (z. B. 26073 → Platz 7; letzte Ziffer = Prüfziffer).</small></p>
         <div class="row" style="margin-top:10px"><label class="filebtn"><input type="file" id="inCsv" accept=".csv,.txt,text/csv,text/plain" hidden>📂 Klassenliste (CSV) laden</label><span class="muted"><small>z. B. „Name;Vorname“ aus der Schulverwaltung – oder unten von Hand einfügen</small></span></div>
         <label for="inNames">Klassenliste – ein Name pro Zeile <span class="muted" style="font-weight:400">(wird <b>nicht gespeichert</b> und nirgends hingeschickt)</span></label>
         <textarea id="inNames" rows="6" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:8px" placeholder="Albrecht, Lena&#10;Bauer, Tim&#10;…" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
-        <p class="muted" style="margin:.3rem 0"><small>Die Namen werden alphabetisch sortiert. Platz 1 bekommt 11x, Platz 2 bekommt 12x usw.: <b>erste zwei Ziffern minus 10 = Platz in der Klassenliste</b>. So findest du jeden Schüler auch ohne Notiz wieder.</small></p>
+        <p class="muted" style="margin:.3rem 0"><small>Die Namen werden nach <b>Vornamen</b> sortiert (wie in OneNote). Platz 1 bekommt 2601x, Platz 2 bekommt 2602x usw.: <b>Ziffern 3 und 4 = Platz in der nach Vornamen sortierten Klassenliste</b>, die letzte Ziffer ist eine Prüfziffer. So findest du jeden Schüler auch ohne Notiz wieder.</small></p>
         <div class="btns"><button class="primary" id="btnPrintNames">🖨 Kärtchen mit Namen + Lehrerliste drucken</button><button id="btnPrint">Kärtchen ohne Namen</button><button id="btnMoreNr">+ 5 weitere Nummern</button></div></details>`
     : `<div class="row" style="margin-top:10px"><label class="filebtn primaryfile"><input type="file" id="inCsv" accept=".csv,.txt,text/csv,text/plain" hidden>📂 Klassenliste (CSV) laden</label><span class="muted">oder</span><label for="inCount" style="margin:0">Schüleranzahl:</label><input id="inCount" class="field" style="width:4em" inputmode="numeric" value="28"><button id="btnMakeNr">Nummern erzeugen</button></div>
        <p class="muted" style="margin:.3rem 0"><small>Mit der CSV werden passend zur Klassengröße Nummern erzeugt; die Namen werden <b>nicht gespeichert</b>.</small></p>`;
@@ -165,13 +165,13 @@ let pendingNames = null, nrNotice = '';
 /* Nummernzahl an die Namensliste anpassen. Nummern mit Ergebnis oder Übungsdaten werden nie entfernt. */
 function adjustNumbers(t, n) {
   const before = t.numbers ? t.numbers.length : 0;
-  if (n > 89) { toast('So viele Nummern gibt es nicht (höchstens 89).', true); return ''; }
+  if (n > 99) { toast('So viele Nummern gibt es nicht (höchstens 99).', true); return ''; }
   const used = x => t.results[x] || (t.practice && t.practice[x]);
   const neu = randomNrs(n), alt = (t.numbers || []).filter(x => used(x) && !neu.includes(x));
   const gleich = before === n && (t.numbers || []).every(x => neu.includes(x));
   t.numbers = neu.concat(alt).sort((a, b) => a - b); saveD();
   if (gleich || !before) return '';
-  return `⚠️ Die Nummern folgen jetzt dem Platz in der Klassenliste (${n} Namen: Platz 1–${n}).${alt.length ? ` ${alt.length} ältere Nummern mit Ergebnissen bleiben zusätzlich stehen.` : ''} Falls schon Kärtchen ausgeteilt wurden: neu drucken und neu austeilen.`;
+  return `⚠️ Die Nummern folgen jetzt dem Platz in der nach Vornamen sortierten Klassenliste (${n} Namen: Platz 1–${n}).${alt.length ? ` ${alt.length} ältere Nummern mit Ergebnissen bleiben zusätzlich stehen.` : ''} Falls schon Kärtchen ausgeteilt wurden: neu drucken und neu austeilen.`;
 }
 async function loadCsv(file, t) {
   const buf = await file.arrayBuffer();
@@ -208,10 +208,13 @@ function slipPages(cells) {
   for (let i = 0; i < cells.length; i += PER) pages.push(`<div class="slippage">${cells.slice(i, i + PER).join('')}</div>`);
   return pages.join('');
 }
+/* Sortierung nach Vornamen (wie in OneNote): „Name, Vorname“ → erst Vorname, dann Name. Ohne Komma: ganzer Eintrag. */
+const vnKey = x => { const i = x.indexOf(','); return i < 0 ? x : `${x.slice(i + 1).trim()} ${x.slice(0, i).trim()}`; };
+const nachVorname = (a, b) => vnKey(a).localeCompare(vnKey(b), 'de', { sensitivity: 'base' });
 /* Namen nur im Arbeitsspeicher: sortieren, der Größe nach Nummern zuordnen, drucken, Feld leeren. Nichts wird gespeichert. */
 function printWithNames(t) {
   const names = $('inNames').value.split(/\r?\n/).map(x => x.replace(/\s+/g, ' ').replace(/\s*;\s*/g, ', ').trim()).filter(Boolean)
-    .sort((a, b) => a.localeCompare(b, 'de', { sensitivity: 'base' }));
+    .sort(nachVorname);
   if (!names.length) return toast('Bitte zuerst die Klassenliste einfügen.', true);
   if (names.length !== t.numbers.length) {
     nrNotice = adjustNumbers(t, names.length); renderTests();
@@ -222,7 +225,7 @@ function printWithNames(t) {
   $('printArea').innerHTML = `
     <h2>Flächen-Check-Nummern ${esc(t.label || '')} – zum Ausschneiden</h2>
     ${slipPages(pairs.filter(p => p[1]).map(([n, name]) => `<div class="slip"><span class="slipname">${esc(name)}</span><span class="sliplbl">Flächen-Check-Nummer</span><b>${n}</b><small>Ins Heft kleben · Üben: ${esc(url.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</small></div>`))}
-    <table class="keylist"><thead><tr><th colspan="3">Lehrerliste ${esc(t.label || '')} – alphabetisch, getrennt aufbewahren</th></tr><tr><th>Nr.</th><th>Platz</th><th>Name</th></tr></thead>
+    <table class="keylist"><thead><tr><th colspan="3">Lehrerliste ${esc(t.label || '')} – nach Vornamen sortiert, getrennt aufbewahren</th></tr><tr><th>Nr.</th><th>Platz</th><th>Name</th></tr></thead>
     <tbody>${pairs.map(([n, name]) => `<tr><td>${n}</td><td>${platzVonNr(n)}</td><td>${esc(name)}</td></tr>`).join('')}</tbody></table>`;
   // Namen nach dem Drucken sofort wieder vergessen (afterprint statt Zeitgeber – auf dem iPad kehrt print() sofort zurück)
   window.addEventListener('afterprint', () => { $('printArea').innerHTML = ''; if ($('inNames')) $('inNames').value = ''; }, { once: true });

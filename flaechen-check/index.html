@@ -57,8 +57,8 @@
   <div class="card">
     <h2>📝 Test schreiben</h2>
     <p>Melde dich mit deiner <b>Flächen-Check-Nummer</b> an – <b>nicht</b> mit deinem Namen. Den <b>Testcode</b> zeigt dir deine Lehrkraft.</p>
-    <label for="inNr">Deine Flächen-Check-Nummer (3 Ziffern)</label>
-    <input id="inNr" class="field" inputmode="numeric" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="3" placeholder="z. B. 417">
+    <label for="inNr">Deine Flächen-Check-Nummer (5 Ziffern)</label>
+    <input id="inNr" class="field" inputmode="numeric" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="5" placeholder="z. B. 26xxx">
     <label for="inCode">Testcode</label>
     <input id="inCode" class="field" inputmode="numeric" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="5" placeholder="5 Ziffern">
     <div id="loginErr" class="err"></div>
@@ -87,7 +87,7 @@
 </main>
 
 <script src="lib/qrcode.js"></script>
-<script src="aufgaben.js?v=20261203a"></script>
+<script src="aufgaben.js?v=20261203b"></script>
 <script>
 "use strict";
 const VIEWS = ['vHome', 'vPractice', 'vLogin', 'vTest', 'vDone', 'vProof'];
@@ -227,8 +227,8 @@ function renderNrCard() {
 }
 function askNrForProof() {
   $('proofCard').innerHTML = `<h2>📋 Übungsnachweis</h2>
-    <label for="inMyNr">Deine Flächen-Check-Nummer (3 Ziffern, von deinem Kärtchen)</label>
-    <div class="row"><input id="inMyNr" class="field" inputmode="numeric" maxlength="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. 417"><button class="primary" id="nrSave">Weiter</button></div>
+    <label for="inMyNr">Deine Flächen-Check-Nummer (5 Ziffern, von deinem Kärtchen)</label>
+    <div class="row"><input id="inMyNr" class="field" inputmode="numeric" maxlength="5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="z. B. 26xxx"><button class="primary" id="nrSave">Weiter</button></div>
     <div id="nrErr" class="err"></div>
     <div class="btns" style="justify-content:center"><button id="proofBack">← Startseite</button></div>`;
   $('nrSave').onclick = () => {
