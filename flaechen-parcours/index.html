@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flächen-Parcours – Hobby Horsing am Schloss</title>
+<link rel="stylesheet" href="style.css?v=20261204a">
+<link rel="stylesheet" href="parcours.css?v=20261204a">
+</head>
+<body>
+<main>
+
+<!-- ============ START ============ -->
+<section id="vStart">
+  <h1>🐴 Flächen-Parcours</h1>
+  <p class="muted" style="margin-top:0">Hobby Horsing am Schloss · Umfang und Flächeninhalt · drei Turniere nach den Niveaus ★ / ★★ / ★★★ des Kompetenzrasters und der Große Preis</p>
+  <div class="card">
+    <h2 style="margin-top:0">Dein Steckenpferd und du</h2>
+    <div class="pferdwahl">
+      <svg viewBox="-70 -150 150 160" class="pferdvorschau" id="pfVorschau" aria-hidden="true"></svg>
+      <div style="flex:1;min-width:230px">
+        <label for="inName">Name deines Pferdes (freiwillig)</label>
+        <input id="inName" class="field" maxlength="24" placeholder="z. B. Wirbelwind" autocomplete="off">
+        <div class="wahlzeile"><b>Pferd:</b><div class="farben" id="farben"></div></div>
+        <div class="wahlzeile"><b>Reiter:</b><div class="farben" id="figuren"></div></div>
+        <div class="wahlzeile"><b>Haare:</b><div class="farben" id="haare"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Turnierkalender</h2>
+    <p class="muted" style="margin-top:0">Jedes Turnier ist ein eigenes Niveau. Mit mindestens Bronze schaltest du das nächste frei – und für die Klassenarbeit brauchst du alle vier!</p>
+    <div id="kalender"></div>
+  </div>
+  <details class="card">
+    <summary><b>So wird gewertet</b></summary>
+    <ul class="tight">
+      <li>Vor jedem Hindernis kommt eine Aufgabe. Rechne im Heft – Formel, Einsetzen, Ergebnis. Taschenrechner erlaubt. Ins Feld kommt nur die Zahl.</li>
+      <li>Alles richtig → dein Pferd springt sauber.</li>
+      <li>Ein Fehler → <b>Verweigerung</b> (4 Fehlerpunkte). Du bekommst einen Tipp und reitest noch einmal an.</li>
+      <li>Wieder falsch → <b>Abwurf</b> (noch einmal 4 Fehlerpunkte). Du siehst die Lösung mit Lösungsweg.</li>
+      <li>Es gibt keine Zeitstrafe – nimm dir die Zeit, die du brauchst.</li>
+      <li>🥇 Gold bis 4 Fehlerpunkte · 🥈 Silber bis 12 · 🥉 Bronze bis 20. Ab Bronze ist das nächste Turnier frei.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ TURNIER ============ -->
+<section id="vTurnier" class="hidden">
+  <div class="bar"><span class="chip" id="hTurnier"></span><span class="chip" id="hHindernis"></span><span class="chip" id="hFehler"></span><span class="spacer"></span><button id="btnAufgeben">Aufgeben</button></div>
+  <div class="szene" id="szeneBox">
+    <svg id="szene" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g id="bg"></g>
+      <g id="baer" class="hidden"></g>
+      <g id="boden"></g>
+      <g id="hindernis"></g>
+      <g id="reiter"></g>
+      <text id="ansage" x="560" y="200" text-anchor="middle"></text>
+    </svg>
+  </div>
+  <div class="card" id="aufgabe"></div>
+</section>
+
+<!-- ============ ERGEBNIS ============ -->
+<section id="vErgebnis" class="hidden">
+  <div class="card result" id="ergebnis"></div>
+</section>
+
+<footer>Flächen-Parcours · eigene Aufgaben, zufällig erzeugt · läuft im Browser, speichert nur auf deinem Gerät, wie weit du bist<br>
+<span class="credit">Idee nach dem <a href="https://manuelhuebschle.codeberg.page/binom%20hobby%20horsing.html" target="_blank" rel="noopener">Binom-Parcours</a> von Manuel Hübschle</span></footer>
+</main>
+
+<script src="aufgaben.js?v=20261204a"></script>
+<script src="parcours.js?v=20261204a"></script>
+<script src="szenen.js?v=20261204a"></script>
+<script>
+"use strict";
+const SKEY = 'flaechenparcours.stand';
+const LEHRER = /[?&]alle\b/.test(location.search);
+const store = { get() { try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch (e) { return {}; } }, set(v) { try { localStorage.setItem(SKEY, JSON.stringify(v)); } catch (e) {} } };
+let STAND = Object.assign({ name: '', farbe: 'braun', fig: 'w', haar: 'braun', best: {} }, store.get());
+const save = () => store.set(STAND);
+const MEDAILLE = fp => fp <= 4 ? 'gold' : fp <= 12 ? 'silber' : fp <= 20 ? 'bronze' : null;
+const MED_TXT = { gold: '🥇 Gold', silber: '🥈 Silber', bronze: '🥉 Bronze' };
+const RANG = { gold: 3, silber: 2, bronze: 1 };
+const offen = i => LEHRER || i === 0 || !!(STAND.best[TURNIERE[i - 1].id] && STAND.best[TURNIERE[i - 1].id].medal);
+function show(v) { ['vStart', 'vTurnier', 'vErgebnis'].forEach(x => $(x).classList.toggle('hidden', x !== v)); window.scrollTo(0, 0); }
+
+/* ================= START ================= */
+function renderStart() {
+  $('inName').value = STAND.name || '';
+  $('pfVorschau').innerHTML = reiterSvg(STAND.farbe, '#1f6fa8', STAND.fig, STAND.haar);
+  $('farben').innerHTML = Object.keys(PFERDE).map(f => `<button class="farbe ${f === STAND.farbe ? 'sel' : ''}" data-f="${f}"><span style="background:${PFERDE[f][0]}"></span>${{ braun: 'Brauner', rappe: 'Rappe', schimmel: 'Schimmel', fuchs: 'Fuchs' }[f]}</button>`).join('');
+  $('farben').querySelectorAll('button').forEach(b => b.onclick = () => { STAND.farbe = b.dataset.f; save(); renderStart(); });
+  $('figuren').innerHTML = [['w', 'Mädchen'], ['m', 'Junge']].map(([f, t]) => `<button class="farbe ${f === STAND.fig ? 'sel' : ''}" data-g="${f}">${t}</button>`).join('');
+  $('figuren').querySelectorAll('button').forEach(b => b.onclick = () => { STAND.fig = b.dataset.g; save(); renderStart(); });
+  $('haare').innerHTML = Object.keys(HAARE).map(h => `<button class="farbe ${h === STAND.haar ? 'sel' : ''}" data-h="${h}"><span style="background:${HAARE[h]}"></span>${{ blond: 'blond', braun: 'braun', schwarz: 'schwarz', rot: 'rot' }[h]}</button>`).join('');
+  $('haare').querySelectorAll('button').forEach(b => b.onclick = () => { STAND.haar = b.dataset.h; save(); renderStart(); });
+  $('kalender').innerHTML = (LEHRER ? '<div class="fb warn">Lehrkraft-Modus: alle Turniere sind offen.</div>' : '') + TURNIERE.map((tu, i) => {
+    const b = STAND.best[tu.id], auf = offen(i);
+    return `<div class="turnier ${auf ? '' : 'zu'}" style="--tf:${tu.farbe}">
+      <div class="tkopf"><b>${i + 1}. ${tu.name}</b> <span class="niveau">${tu.niveau}</span><span class="spacer"></span>${b && b.medal ? `<span class="medal">${MED_TXT[b.medal]} · ${b.fp} FP</span>` : b ? `<span class="muted">bisher ${b.fp} FP</span>` : ''}</div>
+      <div class="muted">${ORTE[tu.ort].name} · ${tu.plaetze.length} Hindernisse</div>
+      <div>${tu.text}</div>
+      <div class="btns"><button class="primary" data-i="${i}" ${auf ? '' : 'disabled'}>${auf ? (b ? 'Noch einmal reiten' : 'Starten ➜') : '🔒 erst Bronze im Turnier davor'}</button></div></div>`;
+  }).join('');
+  $('kalender').querySelectorAll('button[data-i]').forEach(b => b.onclick = () => starteTurnier(+b.dataset.i));
+  show('vStart');
+}
+$('inName').addEventListener('input', () => { STAND.name = $('inName').value.trim(); save(); });
+
+/* ================= Eingabe: eine Zahl oder eine Auswahl (wie im Flächen-Check) ================= */
+function inputHtml(t) {
+  if (t.type === 'mc') return `<div class="mc">${t.options.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o}</button>`).join('')}</div>`;
+  return `<div class="answer">${t.pre ? `<span>${t.pre}</span>` : ''}<input class="pin" inputmode="decimal" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Antwort">${t.post ? `<span>${t.post}</span>` : ''}</div>`;
+}
+function wireParts(root) {
+  root.querySelectorAll('.mc .opt').forEach(b => b.onclick = () => {   // antippen markiert nur – gewertet wird erst beim Anreiten
+    if (b.disabled) return;
+    root.querySelectorAll('.mc .opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+    if ($('fb').querySelector('.warn')) $('fb').innerHTML = '';
+  });
+}
+/* Eingaben nur aus der Aufgabenkarte lesen (nie globale ids – Lehre aus dem Wurzel-Check-Test 23.10.2026) */
+const readInputs = root => { const sel = root.querySelector('.mc .opt.sel'), inp = root.querySelector('input.pin'); return sel ? { k: +sel.dataset.k } : { a1: inp ? inp.value : '' }; };
+
+/* ================= Animation ================= */
+const tween = (ms, fn) => new Promise(res => { const t0 = performance.now(); const step = now => { const p = Math.min(1, (now - t0) / ms); fn(p); p < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const RX = 260, HX0 = 640;   // Reiter steht bei x = 260, das nächste Hindernis wartet bei x = 640
+let hx = HX0;
+const setH = x => { hx = x; $('hindernis').setAttribute('transform', `translate(${x},${GY})`); };
+const setR = (dy = 0, rot = 0) => $('reiter').setAttribute('transform', `translate(${RX},${GY + dy}) rotate(${rot})`);
+function laeuft(on) { $('szene').classList.toggle('laeuft', on); }
+function ansage(txt, farbe = '#1f4e79') { const a = $('ansage'); a.textContent = txt; a.setAttribute('fill', farbe); a.classList.remove('pop'); void a.getBoundingClientRect(); a.classList.add('pop'); }
+async function neuesHindernis(hoehe, farbe) {
+  $('hindernis').innerHTML = hindernisSvg(hoehe, farbe);
+  laeuft(true); await tween(700, p => setH(1150 - (1150 - HX0) * p)); laeuft(false);
+}
+async function sprung(abwurf = false) {
+  laeuft(true);
+  const start = hx, ende = -200, dauer = 1500;
+  let gesprungen = false, sturz = false;
+  await tween(dauer, p => {
+    const x = start + (ende - start) * p; setH(x);
+    const d = (x + 40) - RX;   // Mitte des Hindernisses relativ zum Reiter
+    const hoch = Math.abs(d) < 120 ? -(1 - (d / 120) ** 2) * (60 + T.hoehe) : 0;
+    if (abwurf && gesprungen && d < 0) {   // Abwurf: Stange fällt, Reiter kippt nach vorn und landet im Sand
+      const s = $('hindernis').querySelector('.s1'); if (s && !s.dataset.f) { s.dataset.f = 1; s.classList.add('faellt'); }
+      if (!sturz) { sturz = true; laeuft(false); }
+      const k = Math.min(1, -d / 90); setR(hoch * (1 - k), 85 * k);
+    } else if (Math.abs(d) < 120) { setR(hoch, -8 * (1 - (d / 120) ** 2)); gesprungen = true; } else setR(0, 0);
+  });
+  laeuft(false);
+  if (sturz) {   // kurz liegen bleiben, aufstehen – dann weint das Pferd
+    await warte(700);
+    await tween(500, p => setR(0, 85 * (1 - p)));
+    $('szene').classList.add('heult');
+  }
+  setR(0, 0);
+}
+async function verweigerung() {
+  laeuft(true);
+  const start = hx;
+  await tween(650, p => setH(start - (start - (RX + 95)) * p));
+  laeuft(false);
+  await tween(450, p => setR(0, -14 * Math.sin(p * Math.PI)));
+  laeuft(true); await tween(650, p => setH(RX + 95 + (HX0 - RX - 95) * p)); laeuft(false);
+}
+/* Der Bär: ab und zu läuft er hinten vorbei (frei erfundene Figur, kein Vereinslogo) */
+async function baerLauf() {
+  const b = $('baer'); if (!b.innerHTML) b.innerHTML = baerSvg();
+  const y = T.tu.ort.includes('halle') ? 356 : 342, s = 0.5;
+  b.classList.remove('hidden'); b.classList.add('rennt');
+  await tween(7000, p => b.setAttribute('transform', `translate(${-150 + 1300 * p},${y}) scale(${s})`));
+  b.classList.add('hidden'); b.classList.remove('rennt');
+}
+
+/* ================= TURNIER ================= */
+let T = null;
+function starteTurnier(i) {
+  const tu = TURNIERE[i];
+  T = { idx: i, tu, tasks: turnierAufgaben(tu), n: 0, fp: 0, verw: 0, abw: 0, tries: 0, log: [], t0: Date.now(), hoehe: 40 + 12 * i, busy: false,
+    baerBei: R(1, tu.plaetze.length - 2), baerGelaufen: false };   // der Bär rennt genau einmal pro Runde durchs Bild (Easter Egg)
+  $('bg').innerHTML = ORTE[tu.ort].bg(); $('boden').innerHTML = ORTE[tu.ort].boden(); $('reiter').innerHTML = reiterSvg(STAND.farbe, tu.farbe, STAND.fig, STAND.haar);
+  $('baer').innerHTML = ''; $('baer').classList.add('hidden');
+  setR(0, 0); setH(1150); $('ansage').textContent = ''; $('szene').classList.remove('heult');
+  $('hTurnier').textContent = `${tu.name} ${tu.niveau}`;
+  show('vTurnier');
+  zeigeAufgabe(true);
+}
+function hud() {
+  $('hHindernis').textContent = `Hindernis ${Math.min(T.n + 1, T.tasks.length)} von ${T.tasks.length}`;
+  $('hFehler').textContent = `${T.fp} Fehlerpunkte`;
+}
+async function zeigeAufgabe(neu) {
+  const t = T.tasks[T.n];
+  T.tries = 0; T.erste = null; hud();
+  $('aufgabe').innerHTML = `<div class="qtitle">Hindernis ${T.n + 1} · ${t.title}${STAND.name ? ` · ${escH(STAND.name)}` : ''}</div><div class="q">${t.q}</div>${inputHtml(t)}
+    <div class="btns"><button class="primary" id="btnReiten">Anreiten 🐴</button></div><div id="fb"></div>`;
+  wireParts($('aufgabe'));
+  $('btnReiten').onclick = pruefen;
+  $('aufgabe').querySelectorAll('input').forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') pruefen(); }));
+  if (neu) { T.busy = true; await neuesHindernis(T.hoehe, T.tu.farbe); T.busy = false; }
+  if (T.n === T.baerBei) {
+    T.baerBei = -1; const runde = T;   // nur in DIESER Runde – startet man neu, verfällt der alte Auftritt
+    setTimeout(() => { if (T === runde && !runde.baerGelaufen && !$('vTurnier').classList.contains('hidden')) { runde.baerGelaufen = true; baerLauf(); } }, R(3000, 8000));
+  }
+}
+async function pruefen() {
+  if (T.busy) return;
+  const t = T.tasks[T.n], a = readInputs($('aufgabe')), g = grade(t, a);
+  if (g === -1) { $('fb').innerHTML = `<div class="fb warn">${t.type === 'mc' ? 'Tippe zuerst eine Antwort an.' : 'Trage zuerst dein Ergebnis ein.'}</div>`; return; }
+  if (T.erste === null) T.erste = a;
+  const sol = `<ol class="sol">${t.sol.map(s => `<li>${s}</li>`).join('')}</ol>`;
+  T.busy = true; $('btnReiten').disabled = true;
+  if (g === 2) {
+    T.log.push({ t, a: T.erste, ok: T.tries === 0 ? 'sauber' : 'nach Verweigerung' });
+    $('fb').innerHTML = `<div class="fb ok">✅ ${T.tries === 0 ? 'Sauber gesprungen!' : 'Jetzt klappt’s!'}${sol}</div>`;
+    sperren(); ansage(T.tries === 0 ? 'Sauber!' : 'Geschafft!', '#2e7d32');
+    await sprung(false); weiter();
+  } else if (T.tries === 0) {
+    T.tries = 1; T.fp += 4; T.verw++; hud();
+    ansage('Verweigerung!', '#c0392b');
+    $('fb').innerHTML = `<div class="fb bad">🐴 Verweigerung! (+4 Fehlerpunkte) – das stimmt noch nicht. Lies den Tipp, verbessere und reite noch einmal an.</div>
+      <div class="fb hint">💡 ${t.hint}</div>`;
+    await verweigerung();
+    T.busy = false; $('btnReiten').disabled = false;
+  } else {
+    T.fp += 4; T.abw++; hud();
+    T.log.push({ t, a: T.erste, ok: 'Abwurf' });
+    sperren(); ansage('Abwurf!', '#c0392b');
+    $('fb').innerHTML = `<div class="fb bad">Abwurf (+4 Fehlerpunkte). Richtig ist:<br><b>${correctText(t)}</b>${sol}</div><div class="btns"><button class="primary" id="btnWeiter" disabled>Weiter reiten ➜</button></div>`;
+    await sprung(true);
+    T.busy = false; $('btnWeiter').disabled = false;
+    $('btnWeiter').onclick = () => { if (T.busy) return; $('szene').classList.remove('heult'); weiter(); };
+  }
+}
+function sperren() { $('aufgabe').querySelectorAll('input,.opt,#btnReiten').forEach(x => x.disabled = true); }
+function weiter() {
+  T.busy = false; T.n++;
+  if (T.n < T.tasks.length) zeigeAufgabe(true); else ziel();
+}
+$('btnAufgeben').onclick = () => { if (confirm('Turnier wirklich aufgeben? Es wird nicht gewertet.')) { T = null; renderStart(); } };
+
+/* ================= ERGEBNIS ================= */
+function ziel() {
+  const tu = T.tu, med = MEDAILLE(T.fp), min = Math.max(1, Math.round((Date.now() - T.t0) / 60000));
+  const alt = STAND.best[tu.id];
+  if (!alt || T.fp < alt.fp) STAND.best[tu.id] = { fp: T.fp, medal: med, datum: today() };
+  save();
+  const naechst = T.idx + 1 < TURNIERE.length && offen(T.idx + 1);
+  const sauber = T.log.filter(x => x.ok === 'sauber').length;
+  $('ergebnis').innerHTML = `
+    <h2>${tu.name} ${tu.niveau} – im Ziel!</h2>
+    <div class="medaille ${med || 'keine'}">${med ? MED_TXT[med] : '🎗️ Schleife fürs Durchhalten'}</div>
+    <div class="score">${T.fp} Fehlerpunkte</div>
+    <p>${sauber} von ${T.tasks.length} Hindernissen sauber · ${T.verw} Verweigerungen · ${T.abw} Abwürfe · ca. ${min} min</p>
+    <p>${med === 'gold' ? 'Spitzenritt! 🎉' : med ? 'Gut geritten! Mit weniger Fehlerpunkten holst du noch eine bessere Medaille.' : 'Für das nächste Turnier brauchst du mindestens Bronze (bis 20 Fehlerpunkte). Schau dir unten die Lösungswege an und reite noch einmal – es kommen neue Zahlen.'}</p>
+    <div class="btns" style="justify-content:center">${naechst ? `<button class="primary" id="eNext">Weiter zum ${TURNIERE[T.idx + 1].name} ➜</button>` : ''}<button id="eAgain">🔁 Noch einmal (neue Zahlen)</button><button id="eHome">Turnierkalender</button></div>
+    <h3 style="text-align:left">Rückblick: alle Hindernisse mit Lösungsweg</h3>
+    <div class="rueckblick">${T.log.map((x, i) => `<details class="rb ${x.ok === 'sauber' ? 'gut' : x.ok === 'Abwurf' ? 'schlecht' : 'mittel'}"><summary><b>${i + 1}.</b> ${x.ok === 'sauber' ? '✅ sauber' : x.ok === 'Abwurf' ? '❌ Abwurf' : '🟡 nach Verweigerung'} · <span class="rbq">${x.t.q.replace(/<sup>2<\/sup>/g, "²").replace(/<[^>]+>/g, " ").replace(/\s+/g, ' ').slice(0, 90)}</span></summary>
+      <div class="q">${x.t.q}</div><div><span class="muted">Deine erste Antwort:</span><br>${answerText(x.t, x.a)}</div><div style="margin-top:6px"><span class="muted">Richtig:</span><br>${correctText(x.t)}</div>
+      <ol class="sol">${x.t.sol.map(s => `<li>${s}</li>`).join('')}</ol></details>`).join('')}</div>`;
+  if ($('eNext')) $('eNext').onclick = () => starteTurnier(T.idx + 1);
+  const i0 = T.idx;
+  $('eAgain').onclick = () => starteTurnier(i0);
+  $('eHome').onclick = renderStart;
+  show('vErgebnis');
+}
+
+/* Antippen eines Eingabefelds: Feld in die Mitte rücken (Bildschirmtastatur) */
+document.addEventListener('focusin', e => { if (e.target.matches('.answer input')) setTimeout(() => e.target.closest('.answer').scrollIntoView({ block: 'center', behavior: 'smooth' }), 350); });
+renderStart();
+</script>
+</body>
+</html>

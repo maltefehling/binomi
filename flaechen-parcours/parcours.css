@@ -1,0 +1,73 @@
+/* Gleichungs-Parcours */
+.hidden{display:none!important}
+.card h2{font-size:1.25rem}
+.pferdwahl{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.pferdvorschau{width:150px;height:160px;background:#eef4f8;border-radius:12px}
+.farben{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.farbe{display:flex;align-items:center;gap:6px}
+.farbe span{display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #0003}
+.farbe.sel{outline:2px solid var(--sea);background:#dbeafe}
+.turnier{border-left:6px solid var(--tf);background:#fafcfd;border-radius:10px;padding:10px 14px;margin:10px 0}
+.turnier.zu{opacity:.55}
+.tkopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.1rem}
+.niveau{color:var(--tf);font-weight:700}
+.medal{font-weight:700}
+.spacer{flex:1}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-weight:600;font-size:.95rem}
+.szene{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#dfe5ea;margin-bottom:12px}
+#szene{display:block;width:100%;height:min(40vh,41vw,410px);min-height:170px}
+#ansage{font:800 46px system-ui,-apple-system,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:8px;opacity:0}
+#ansage.pop{animation:ansage 1.6s ease-out}
+@keyframes ansage{0%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0}}
+/* Laufen: Beine schwingen, Laufband zieht */
+.laeuft .b1{animation:bein1 .32s infinite alternate ease-in-out;transform-origin:0 -48px}
+.laeuft .b2{animation:bein2 .32s infinite alternate ease-in-out;transform-origin:0 -48px}
+@keyframes bein1{from{transform:rotate(-28deg)}to{transform:rotate(22deg)}}
+@keyframes bein2{from{transform:rotate(24deg)}to{transform:rotate(-26deg)}}
+.laeuft .laufband{animation:band .5s linear infinite}
+@keyframes band{from{transform:translateX(0)}to{transform:translateX(-100px)}}
+.stange.faellt{animation:faellt .7s ease-in forwards;transform-box:fill-box;transform-origin:100% 50%}
+@keyframes faellt{to{transform:translate(18px,var(--fall,40px)) rotate(28deg)}}
+.rennt .bb1{animation:bein1 .22s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.rennt .bb2{animation:bein2 .22s infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.rennt .baerkoerper{animation:hops .22s infinite alternate}
+@keyframes hops{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.rennt .fahne{animation:wehen .4s infinite alternate;transform-box:fill-box;transform-origin:0 50%}
+@keyframes wehen{from{transform:skewY(-4deg)}to{transform:skewY(5deg)}}
+/* Aufgaben in Teilen */
+.part{border-left:4px solid var(--line);padding:.35rem 0 .45rem .7rem;margin:.6rem 0}
+.part.pok{border-left-color:#2e8b57;background:#f0fbf4}
+.part.pbad{border-left-color:#c0392b;background:#fdf1f0}
+.pfrage{font-weight:600;margin-bottom:.15rem}
+.pnum{color:var(--sea);font-size:1.15em}
+.mc.wahl button{text-align:left;min-width:0;flex:1 1 14rem}
+.mc .opt.sel,.answer .opt.keine.sel{background:#dbeafe;border-color:var(--sea);outline:2px solid var(--sea)}
+.answer.menge input{width:5.5em}
+.answer .opt.keine{font-size:1rem;min-height:48px;padding:.4rem .8rem}
+.answer input:disabled{background:#eee}
+.um{color:#6b7c8a;font-size:.9em;white-space:nowrap}
+.stein{display:inline-block;width:1em;height:.75em;border-radius:3px;margin-right:3px;vertical-align:-.05em;border:1px solid rgba(0,0,0,.25)}
+.stein.r{background:#d9473d}.stein.g{background:#3f9f45}.stein.b{background:#3b7dd8}
+.landkarte{margin-top:.6rem;padding:.55rem .7rem;background:#eef5fc;border:1px solid #b9d3ee;border-radius:8px;line-height:1.6}
+/* Ergebnis */
+.result{text-align:center}
+.medaille{font-size:2.6rem;font-weight:800;margin:.3rem 0}
+.score{font-size:1.4rem;font-weight:700}
+.rueckblick{text-align:left}
+.rb{border:1px solid var(--line);border-left:5px solid #ccc;border-radius:8px;padding:6px 10px;margin:6px 0;background:#fff}
+.rb.gut{border-left-color:#2e8b57}.rb.mittel{border-left-color:#d9a21b}.rb.schlecht{border-left-color:#c0392b}
+.rb summary{cursor:pointer}
+.rbq{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin:18px 0 8px}
+.credit{font-size:.72rem;opacity:.75}
+.credit a{color:inherit}
+@media (max-width:600px){#ansage{font-size:60px}}
+.wahlzeile{display:flex;align-items:center;gap:10px;margin-top:10px}.wahlzeile>b{min-width:4.2em}.wahlzeile .farben{margin-top:0}
+/* Abwurf: das Steckenpferd weint */
+.traene,.schluchz{opacity:0}
+.heult .schluchz{opacity:1;animation:schluchz .6s ease-in-out infinite alternate}
+@keyframes schluchz{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.heult .traene{animation:traene 1s ease-in infinite}
+.heult .traene.t2{animation-delay:.5s}
+@keyframes traene{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
