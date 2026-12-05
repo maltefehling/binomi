@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Übung II.4a · Bruchgleichungen mit Summen</title>
-<!-- Kapitel II Quadratische Gleichungen: Online-Übung nach dem Buchkapitel (QR-Code im Skript). Nur Aufgaben – gerechnet wird im Heft.
+<!-- Kapitel II Quadratische Gleichungen (Kl. 9): QR-Seite je Stunde (QR-Code im Skript), Format wie Kap. II Flächen (26.11.2026). Gerechnet wird im Heft.
      Aufbau: Aufgabe 1 für alle, dann ★ / ★★ / ★★★. Tipp zu jeder Aufgabe, Lösungen je Stufe erst nach Rückfrage. -->
 <style>
   :root{--ink:#1b2a3a;--muted:#5b6b7c;--acc:#1f4e79;--bg:#f4f7fb;--card:#fff;--line:#c9d6e5;
@@ -23,6 +23,13 @@
   .aufg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
   .aufg .kopf{font-weight:700;color:var(--acc);font-size:18px;margin-bottom:4px}
   .aufg .txt{font-size:20px;line-height:1.45}
+  .form{display:inline-block;font-size:14px;font-weight:800;border-radius:8px;padding:2px 8px;margin-left:8px;vertical-align:middle;background:#eef3fa;color:var(--acc)}
+  .form::first-letter{font-size:1.4em}
+  .abild .foto,.foto{display:block;max-width:min(340px,100%);height:auto;border-radius:10px;margin:4px 0 8px}
+  .subbild{flex-basis:100%;margin:4px 0 2px} .subbild svg{max-width:100% !important;height:auto;display:block}
+  .form.mini{margin:0 6px 0 2px;padding:0 6px;font-size:15px}
+  .form.voll{background:#1f4e79;color:#fff} .form.blitz{background:#fff1c9;color:#7a5b00}
+  .legende{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:6px 0 4px;align-items:baseline}
   .aufg .heft{font-size:16px;color:var(--muted);margin-top:4px}
   /* Teilaufgaben als getrennte Kärtchen (15.10.2026, Malte): SuS hielten a), b), c) für eine zusammenhängende Aufgabe */
   .aufg ol{margin:10px 0 0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
@@ -30,7 +37,7 @@
   .aufg li.breit{grid-column:1/-1}
   .aufg li b.tb{display:inline-block;min-width:34px;text-align:center;background:#1f4e79;color:#fff;border-radius:8px;padding:0 8px;margin-right:10px;font-weight:700}
   .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:8px;vertical-align:middle}
-  .tag.v{background:#fff3c4;color:#7a5b00}.tag.w{background:#e2d6f0;color:#4f2f7a}
+  .tag.v{background:#fff3c4;color:#7a5b00}.tag.w{background:#e2d6f0;color:#4f2f7a}.tag.m{background:#dff0e6;color:#1d5a35}
   details.idee{margin-top:8px;font-size:18px}
   details.idee summary{color:var(--acc);cursor:pointer;font-weight:600}
   details.idee div{background:var(--grau);border-radius:8px;padding:8px 10px;margin-top:6px;line-height:1.45}
@@ -82,13 +89,71 @@
   .rot{color:#d0021b;font-weight:800}
   .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.82em;line-height:1.15;margin:0 2px}
   .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+  /* Flächen-Baukasten: Teilaufgaben sind Sätze → umbrechen statt seitlich scrollen; Eingabefeld unter dem Text */
+  .aufg li{white-space:normal;overflow-x:visible}
+  .aufg li .eing{display:flex;flex-wrap:wrap;margin:8px 0 0}
+  .abild{margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px} .abild svg{display:block;width:100%;max-width:min(560px,100%) !important;height:auto;margin:0 auto}
+  /* Flächen-Baukasten: Eingabe, Empfehlung, Uhr, Ergebnis-Karte */
+  .eing{display:inline-flex;align-items:center;gap:6px;margin-left:10px;flex-wrap:wrap;max-width:100%}
+  .eing .einh[aria-pressed="true"]{background:var(--acc);color:#fff}
+  .eing .einh{min-height:44px;min-width:52px;margin-left:0;font-size:18px;font-weight:700;border:2px solid var(--acc);border-radius:10px;background:#eef3fa;color:var(--acc)}
+  .kz{min-height:44px;padding:4px 14px;margin:4px 4px 4px 0;font-size:17px;border:2px solid var(--acc);border-radius:10px;background:#fff;color:var(--acc);text-align:left}
+  .kz::before{content:"☐ ";font-weight:700}
+  .kz[aria-pressed="true"]{background:var(--acc);color:#fff}
+  .kz[aria-pressed="true"]::before{content:"☒ "}
+  .kzs .mk{margin-left:6px}
+  .eing input{width:120px;min-height:44px;font-size:20px;border:2px solid var(--acc);border-radius:10px;padding:2px 8px;text-align:right}
+  .eing .mk{font-size:22px;font-weight:800;min-width:24px}
+  .eing .mk.ok{color:var(--gruen)} .eing .mk.no{color:var(--rot)}
+  .einzeln{margin-top:8px}
+  .pruef{border:2px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:8px 16px;font-size:17px;font-weight:700;min-height:46px;margin-top:8px}
+  .empf{background:#e8f4e6;border:2px solid #9fcf9a;border-radius:12px;padding:10px 14px;font-size:19px;margin:8px 0 4px}
+  .wahl button .badge{display:inline-block;margin-left:8px;font-size:13px;background:#2e7d32;color:#fff;border-radius:8px;padding:1px 8px;vertical-align:middle}
+  .uhr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 10px;font-size:18px}
+  .uhr button{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;padding:6px 14px;font-weight:700;min-height:44px}
+  .lbild{margin:8px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px} .lbild svg{display:block;width:100%;max-width:min(520px,100%) !important;height:auto}
+  .blattref{display:inline-block;background:#fff3c4;border:1px solid #e0b84a;border-radius:8px;padding:2px 8px;font-size:15px;font-weight:700;margin-left:6px}
+  .tag.grund{background:#e8f4e6;color:#1f5a22;border:1px solid #9fcf9a}
+  .sowie{background:#fff8e1;border:2px solid #e0b84a;border-radius:12px;padding:10px 14px;font-size:18px;margin:6px 0 10px}
+  .kontrolle{margin:22px 0 10px;border:2px solid #2e7d32;border-radius:14px;background:#f1f8f1;padding:0 14px}
+  .kontrolle>summary{cursor:pointer;padding:14px 0;font-size:20px;font-weight:700;color:#2e7d32}
+  .kontrolle>summary small{display:block;font-size:15px;font-weight:400;color:#555}
+  .kontrolle .krow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #cfe3cf;font-size:18px}
+  .kontrolle .krow>b{min-width:130px}
+  .kontrolle .pruef{margin:10px 0}
+  .kerg{font-size:18px;margin:4px 0 14px}
+  .reiter{display:flex;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+  .reiter button{flex:1 1 180px}
+  .plan{background:#fff;border:2px solid #c9d6e5;border-radius:12px;padding:10px 12px;margin:6px 0 12px} .planti{font-weight:700;margin-bottom:6px}
+  .pk{min-height:44px;margin:3px 4px 3px 0;padding:6px 12px;border-radius:10px;border:2px solid #9aa9bb;background:#fff;font-size:17px}
+  .pk::before{content:"☐ "} .pk[aria-pressed="true"]{background:#e8f4e6;border-color:#2e7d32;color:#1f5a22} .pk[aria-pressed="true"]::before{content:"✓ "}
+  .weiterniv{display:block;margin:16px 0;min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--acc);background:#eef3fa;color:var(--acc);font-size:19px;font-weight:700}
+  .reiter button{flex:1;min-height:64px;padding:8px 12px;border-radius:14px;border:2px solid var(--acc);background:#fff;color:var(--acc);font-size:20px;font-weight:700;text-align:left}
+  .reiter button small{display:block;font-size:15px;font-weight:400;color:#555}
+  .reiter button[aria-pressed="true"]{background:var(--acc);color:#fff} .reiter button[aria-pressed="true"] small{color:#dfe8f3}
+  .hz>summary{cursor:pointer} .zeit{font-size:17px;color:#444;margin:4px 0 8px}
+  .hazu{margin:34px 0 10px;border-top:3px dashed var(--line);padding-top:18px}
+  .hazu>summary{cursor:pointer;list-style:none;display:block;padding:14px 16px;border:2px solid var(--acc);border-radius:12px;background:#eef3fa;color:var(--acc);font-size:20px;font-weight:700}
+  .hazu>summary small{font-weight:400;font-size:16px;color:#555}
+  .hazu[open]>summary{margin-bottom:10px}
+  .weiterbox{background:#eef3fa;border:2px solid var(--acc);border-radius:12px;padding:12px 14px;margin:18px 0;font-size:18px;line-height:1.5}
+  .weiterbtn{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+  .hakasten{margin-top:26px;border-top:3px solid var(--acc);padding-top:6px}
+  .uhr .zeit{font-size:22px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
+  .uhr.um{background:#fff4dc;border-color:#e6c65a}
+  .kartebtn{border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;padding:10px 16px;font-size:18px;font-weight:700;min-height:48px;margin:10px 0 0 8px}
+  .ekarte{background:#fff;border:3px solid var(--acc);border-radius:14px;padding:12px 16px;margin-top:10px;font-size:19px;line-height:1.6}
+  .ekarte h3{margin:0 0 6px;color:var(--acc)} .ekarte textarea{width:100%;min-height:70px;font:inherit;font-size:18px;border:2px solid var(--line);border-radius:10px;padding:6px 8px}
+  .ekarte .ok{color:var(--gruen);font-weight:800}.ekarte .no{color:var(--rot);font-weight:800}
   .lwahl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px} .lwahl button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid #c9d6e5;background:#fff;font-size:17px;font-weight:700;color:inherit} .lwahl button[aria-pressed="true"]{border-color:#1b2a3a;background:#fff4dc}
+  .bsp{background:#f7f9fc;border:1px dashed #c9d6e5;border-radius:10px;padding:6px 12px;margin:6px 0;font-size:18px;line-height:1.5}
+  .bsp b{color:var(--acc)}
 </style>
 </head>
 <body>
 <header><h1>Übung II.4a · Bruchgleichungen mit Summen</h1></header>
 <main>
-  <div class="hinweis">✎ <b>So schreibst du ins Heft:</b> Nummer der Aufgabe, dann die <b>Aufgabe abschreiben</b> (z. B. die Gleichung), dann den <b>ganzen Rechenweg</b> Schritt für Schritt – nur das Ergebnis reicht nicht. Wenn du nicht weiterkommst, hilft dir der Tipp. Die Lösungen findest du am Ende jeder Stufe.<br><b>In der Stunde: Aufgabe 1 (ca. 10 Minuten). Danach eine Stufe (ca. 15 Minuten).</b></div>
+  <details class="hinweis hz"><summary><b>So schreibst du ins Heft</b> <span class="form voll">☰</span> <span class="form kurz">▬</span> <span class="form blitz">⚡</span></summary>Das Zeichen an jeder Aufgabe sagt es dir:<div class="legende"><span class="form voll">☰ Rechenweg</span><span>Gleichung abschreiben, dann jeder Umformungsschritt in eine eigene Zeile (mit | rechts), am Ende die Lösungsmenge L = { … }.</span><span class="form kurz">▬ Kurzform</span><span>eine Zeile, z. B. x² = 49 → L = { −7 ; 7 }, bei „Entscheide“: Antwort und ein Satz Begründung.</span><span class="form blitz">⚡ Blitz</span><span>nur das Ergebnis – im Kopf.</span></div><b>Faustregel:</b> Aufschreiben musst du alles, was du sonst verwechseln oder vergessen könntest. Die Lösung gehört ins Heft. Danach vergleichst du mit „Lösungen anzeigen“ – erst die Lösung, dann bei Bedarf den Lösungsweg. Wenn du nicht weiterkommst, hilft der Tipp.</details>
   <div id="teilwahl" hidden><div class="frage">Welche Stunde hattet ihr zuletzt?</div><div class="wahl" id="tw"></div></div>
   <div id="teile"></div>
   <footer>Fehling · II Quadratische Gleichungen</footer>
@@ -97,16 +162,25 @@
 "use strict";
 // Versionsprüfung (12.10.2026): Safari zeigt sonst bis zu 10 Minuten (oft länger) eine alte, gespeicherte Fassung.
 // Beim Öffnen wird die Seite ohne Zwischenspeicher abgefragt; ist sie neuer, lädt sie sich einmal neu.
-const STAND="20261205130638";
+const STAND="20261205131408";
 fetch(location.pathname+"?nocache="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
   const m=t.match(/const STAND="(\d+)"/);
   if(m&&m[1]!==STAND&&!sessionStorage.getItem("neu"+m[1])){sessionStorage.setItem("neu"+m[1],"1");location.replace(location.pathname+"?v="+m[1]);}
 }).catch(()=>{});
 // D.teile: ein Teil pro Stunde eines aufgeteilten Buchkapitels (z. B. II.2a/b/c); Stundenauswahl nur bei aufgeteilten Kapiteln (D.mehrteilig).
-const D={"untertitel": ["Mit Hilfe zum Einstieg", "Ohne Hilfe, auch mit Minus", "Mehrere Schritte, mehr Nachdenken"], "mehrteilig": false, "teile": [{"name": "", "stunde": "", "kurz": "", "erinnerung": ["Verbotene Zahl: Welche Zahl macht einen Nenner 0? Die darf x nicht sein.", "Hauptnenner finden und JEDEN Teil der Gleichung mal den Hauptnenner nehmen – auch die Zahl ohne Bruch.", "Summen und Differenzen zuerst in Klammern setzen:  x · ( x + 8 ) = x² + 8x,  nicht x · x + 8.", "Ausmultiplizieren, ordnen, Weg nach den Steinen wählen, verbotene Zahl streichen."], "a1": {"t": "Welche Zahl darf x nicht sein? Löse dann.", "l": ["x ≠ 0;  L = { −4 ; 3 }", "x ≠ 0;  L = { −4 ; 5 }", "x ≠ 0;  L = { 2 }", "x ≠ 0;  L = { 2 ; 3 }"], "tipp": "Summe in Klammern, mal x, ordnen. Bei c) entsteht keine quadratische Gleichung.", "sub": ["{12/x} = x + 1", "{20/x} = x − 1", "{8/x} + 1 = 5", "x + {6/x} = 5"], "weg": ["a) x ≠ 0.  12 = x · ( x + 1 ) = x² + x → x² + x − 12 = 0 → x = ( −1 ± 7 ) : 2 → x = 3 oder x = −4", "b) x ≠ 0.  20 = x · ( x − 1 ) = x² − x → x² − x − 20 = 0 → x = ( 1 ± 9 ) : 2 → x = 5 oder x = −4", "c) x ≠ 0.  8 + x = 5x → 8 = 4x → x = 2", "d) x ≠ 0.  x² + 6 = 5x → x² − 5x + 6 = 0 → x = ( 5 ± 1 ) : 2 → x = 3 oder x = 2"], "anim": [["6/x = [o:x + 1]", "Im Nenner steht x."], ["x ≠ 0", "Verbotene Zahl."], ["6 = x · [o:( x + 1 )]", "Summe in Klammern, dann mal x."], ["6 = x² + x  →  x² + x − 6 = 0", "Ausmultiplizieren, ordnen."], ["x = ( −1 ± 5 ) : 2  →  [l:x = 2 oder x = −3]", "Alle drei Steine → abc-Formel."]]}, "stufen": {"1": {"name": "Mit Hilfe", "aufg": [{"t": "Setze zuerst die Summe in Klammern, dann nimm mal x. Beispiel: {15/x} = x + 2 → 15 = x · ( x + 2 ) → x² + 2x − 15 = 0 → L = { −5 ; 3 }.", "l": ["L = { −7 ; 3 }", "L = { −4 ; 6 }", "L = { −5 ; 2 }"], "tipp": "Nach dem Ordnen sind alle drei Steine da: abc-Formel.", "sub": ["{21/x} = x + 4", "{24/x} = x − 2", "{10/x} = x + 3"], "weg": ["a) 21 = x · ( x + 4 ) → x² + 4x − 21 = 0 → x = ( −4 ± 10 ) : 2 → x = 3 oder x = −7", "b) 24 = x · ( x − 2 ) → x² − 2x − 24 = 0 → x = ( 2 ± 10 ) : 2 → x = 6 oder x = −4", "c) 10 = x · ( x + 3 ) → x² + 3x − 10 = 0 → x = ( −3 ± 7 ) : 2 → x = 2 oder x = −5"], "anim": [["14/x = [o:x + 5]", ""], ["14 = x · [o:( x + 5 )]", "Klammer nicht vergessen!"], ["x² + 5x − 14 = 0", ""], ["x = ( −5 ± 9 ) : 2  →  [l:x = 2 oder x = −7]", ""]]}, {"t": "Emma rechnet:  {8/x} = x − 2  | · x  →  8 = x · x − 2.", "l": ["die Klammer: 8 = x · ( x − 2 )", "x² − 2x − 8 = 0 → L = { −2 ; 4 }"], "tipp": "Wurde die ganze rechte Seite mal x genommen?", "sub": ["Was fehlt?", "Rechne richtig."], "tag": "v", "weg": ["a) Die ganze rechte Seite muss mal x: 8 = x · ( x − 2 )", "b) 8 = x² − 2x → x² − 2x − 8 = 0 → x = ( 2 ± 6 ) : 2 → x = 4 oder x = −2"]}, {"t": "Wiederholung aus Klasse 8: Löse. Beispiel: {6/x} + 1 = 4 → mal x: 6 + x = 4x → 6 = 3x → x = 2.", "l": ["L = { 3 }", "L = { 4 }"], "tipp": "Auch die Zahl ohne Bruch wird mal den Hauptnenner genommen. Bei b) ist der Hauptnenner 2x.", "sub": ["{9/x} + 2 = 5", "{4/x} + {1/2} = {3/2}"], "tag": "w", "weg": ["a) mal x: 9 + 2x = 5x → 9 = 3x → x = 3", "b) Hauptnenner 2x: 8 + x = 3x → 8 = 2x → x = 4"]}]}, "2": {"name": "Sicher rechnen", "aufg": [{"t": "Löse. Beispiel: x + {4/x} = 5 → mal x: x² + 4 = 5x → x² − 5x + 4 = 0 → L = { 1 ; 4 }.", "l": ["L = { −2 ; 4 }", "L = { −1 ; 3 }", "L = { −3 ; 3 }"], "tipp": "Jeden Teil mal x nehmen. Bei c) fehlt nach dem Ordnen ein Stein.", "sub": ["x − {8/x} = 2", "{3/x} = x − 2", "2x = {18/x}"], "weg": ["a) mal x: x² − 8 = 2x → x² − 2x − 8 = 0 → x = 4 oder x = −2", "b) 3 = x · ( x − 2 ) → x² − 2x − 3 = 0 → x = ( 2 ± 4 ) : 2 → x = 3 oder x = −1", "c) 2x² = 18 → x² = 9 → x = 3 oder x = −3"]}, {"t": "Noah: „Bei 2x = {18/x} bekomme ich zwei Lösungen, bei {2/x} = 18 nur eine.“", "l": ["2x² = 18 – quadratisch", "2 = 18x – linear", "zwei bzw. eine"], "tipp": "Nimm jeweils mal x und schau, ob ein x² entsteht.", "sub": ["Was entsteht bei 2x = {18/x} nach dem Malnehmen?", "Und bei {2/x} = 18?", "Wie viele Lösungen jeweils?"], "tag": "v", "weg": ["a) 2x · x = 18 → 2x² = 18 – es entsteht x²: quadratisch", "b) 2 = 18 · x – kein x²: linear", "c) 2x² = 18 → x = ± 3 (zwei); 2 = 18x → x = {1/9} (eine)"]}, {"t": "Wiederholung II.2c: Löse  x² + 10x = 24  mit quadratischer Ergänzung.", "l": ["L = { −12 ; 2 }"], "tipp": "Ecke 5² = 25.", "tag": "w", "weg": ["x² + 10x − 24 = 0", "Ecke ( 10 : 2 )² = 25 ergänzen und abziehen: x² + 10x + 25 − 25 − 24 = 0 → ( x + 5 )² − 49 = 0", "( x + 5 )² = 49 → x + 5 = 7 oder −7 → x = 2 oder x = −12"]}]}, "3": {"name": "Knifflig", "aufg": [{"t": "Löse. Achtung: Hier steht auch im Zähler eine Summe.", "l": ["L = { −1 ; 4 }", "L = { −6 ; 4 }", "L = { −1 ; 3 }"], "tipp": "Bei b) ist der Hauptnenner 2x.", "sub": ["{x + 4/x} = x − 2", "{12/x} − 1 = {x/2}", "{2x + 3/x} = x"], "weg": ["a) x + 4 = x · ( x − 2 ) = x² − 2x → x² − 3x − 4 = 0 → x = ( 3 ± 5 ) : 2 → x = 4 oder x = −1", "b) Hauptnenner 2x: 24 − 2x = x² → x² + 2x − 24 = 0 → x = ( −2 ± 10 ) : 2 → x = 4 oder x = −6", "c) 2x + 3 = x² → x² − 2x − 3 = 0 → x = ( 2 ± 4 ) : 2 → x = 3 oder x = −1"]}, {"t": "Ben:  {x + 4/x} = x − 2  | · x  →  x + 4 = x · x − 2.", "l": ["rechts fehlt die Klammer", "x + 4 = x² − 2x → L = { −1 ; 4 }"], "tipp": "Wurde die ganze rechte Seite mal x genommen?", "sub": ["Wo steckt der Fehler?", "Rechne richtig."], "tag": "v", "weg": ["a) Rechts muss die ganze Klammer mal x: x · ( x − 2 )", "b) x + 4 = x² − 2x → x² − 3x − 4 = 0 → x = 4 oder x = −1"]}, {"t": "Wiederholung II.3b: Für welche Zahl c hat  x² − 6x + c = 0  genau eine Lösung?", "l": ["c = 9"], "tipp": "D = 36 − 4c = 0.", "tag": "w", "weg": ["D = 36 − 4c", "Genau eine Lösung: 36 − 4c = 0 → c = 9"]}]}}}]};
-const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\[([+−])\]/g,'<span class="rot">$1</span>');
+const D={"titel": "II.4a · Bruchgleichungen mit Summen", "untertitel": ["Mit Hilfe zum Einstieg", "Ohne Hilfe, auch mit Minus", "Mehrere Schritte, mehr Nachdenken"], "mehrteilig": false, "teile": [{"name": "", "stunde": [{"t": "Welche Zahl darf x nicht sein? Löse dann. {12/x} = x + 1", "l": ["x ≠ 0;  L = { −4 ; 3 }"], "tipp": "Summe in Klammern, mal x, ordnen.", "form": "voll", "subform": null, "weg": ["x ≠ 0.", "12 = x · ( x + 1 )", "12 = x² + x", "x² + x − 12 = 0", "x = ( −1 ± 7 ) : 2", "x = 3 oder x = −4"]}, {"t": "Welche Zahl darf x nicht sein? Löse dann. {20/x} = x − 1", "l": ["x ≠ 0;  L = { −4 ; 5 }"], "tipp": "Summe in Klammern, mal x, ordnen.", "form": "voll", "subform": null, "weg": ["x ≠ 0.", "20 = x · ( x − 1 )", "20 = x² − x", "x² − x − 20 = 0", "x = ( 1 ± 9 ) : 2", "x = 5 oder x = −4"]}, {"t": "Welche Zahl darf x nicht sein? Löse dann. {8/x} + 1 = 5", "l": ["x ≠ 0;  L = { 2 }"], "tipp": "Summe in Klammern, mal x, ordnen. Entsteht keine quadratische Gleichung.", "form": "voll", "subform": null, "weg": ["x ≠ 0.", "8 + x = 5x", "8 = 4x", "x = 2"]}, {"t": "Welche Zahl darf x nicht sein? Löse dann. x + {6/x} = 5", "l": ["x ≠ 0;  L = { 2 ; 3 }"], "tipp": "Summe in Klammern, mal x, ordnen.", "form": "voll", "subform": null, "weg": ["x ≠ 0.", "x² + 6 = 5x", "x² − 5x + 6 = 0", "x = ( 5 ± 1 ) : 2", "x = 3 oder x = 2"]}], "kurz": "", "erinnerung": ["Verbotene Zahl: Welche Zahl macht einen Nenner 0? Die darf x nicht sein.", "Hauptnenner finden und JEDEN Teil der Gleichung mal den Hauptnenner nehmen – auch die Zahl ohne Bruch.", "Summen und Differenzen zuerst in Klammern setzen:  x · ( x + 8 ) = x² + 8x,  nicht x · x + 8.", "Ausmultiplizieren, ordnen, Weg nach den Steinen wählen, verbotene Zahl streichen."], "a1": {"t": "Welche Zahl darf x nicht sein? Löse dann.", "l": ["x ≠ 0;  L = { −4 ; 3 }", "x ≠ 0;  L = { −4 ; 5 }", "x ≠ 0;  L = { 2 }", "x ≠ 0;  L = { 2 ; 3 }"], "tipp": "Summe in Klammern, mal x, ordnen. Bei c) entsteht keine quadratische Gleichung.", "sub": ["{12/x} = x + 1", "{20/x} = x − 1", "{8/x} + 1 = 5", "x + {6/x} = 5"], "form": "voll", "subform": ["voll", "voll", "voll", "voll"], "weg": ["a) x ≠ 0.  12 = x · ( x + 1 ) = x² + x → x² + x − 12 = 0 → x = ( −1 ± 7 ) : 2 → x = 3 oder x = −4", "b) x ≠ 0.  20 = x · ( x − 1 ) = x² − x → x² − x − 20 = 0 → x = ( 1 ± 9 ) : 2 → x = 5 oder x = −4", "c) x ≠ 0.  8 + x = 5x → 8 = 4x → x = 2", "d) x ≠ 0.  x² + 6 = 5x → x² − 5x + 6 = 0 → x = ( 5 ± 1 ) : 2 → x = 3 oder x = 2"], "anim": [["6/x = [o:x + 1]", "Im Nenner steht x."], ["x ≠ 0", "Verbotene Zahl."], ["6 = x · [o:( x + 1 )]", "Summe in Klammern, dann mal x."], ["6 = x² + x  →  x² + x − 6 = 0", "Ausmultiplizieren, ordnen."], ["x = ( −1 ± 5 ) : 2  →  [l:x = 2 oder x = −3]", "Alle drei Steine → abc-Formel."]]}, "stufen": {"1": {"name": "Mit Hilfe", "aufg": [{"t": "Setze zuerst die Summe in Klammern, dann nimm mal x.", "l": ["L = { −7 ; 3 }", "L = { −4 ; 6 }", "L = { −5 ; 2 }"], "tipp": "Nach dem Ordnen sind alle drei Steine da: abc-Formel.", "sub": ["{21/x} = x + 4", "{24/x} = x − 2", "{10/x} = x + 3"], "form": "voll", "subform": ["voll", "voll", "voll"], "weg": ["a) 21 = x · ( x + 4 )", "x² + 4x − 21 = 0", "x = ( −4 ± 10 ) : 2", "x = 3 oder x = −7", "b) 24 = x · ( x − 2 )", "x² − 2x − 24 = 0", "x = ( 2 ± 10 ) : 2", "x = 6 oder x = −4", "c) 10 = x · ( x + 3 )", "x² + 3x − 10 = 0", "x = ( −3 ± 7 ) : 2", "x = 2 oder x = −5"], "anim": [["14/x = [o:x + 5]", ""], ["14 = x · [o:( x + 5 )]", "Klammer nicht vergessen!"], ["x² + 5x − 14 = 0", ""], ["x = ( −5 ± 9 ) : 2  →  [l:x = 2 oder x = −7]", ""]], "bsp": ["{15/x} = x + 2", "15 = x · ( x + 2 )", "x² + 2x − 15 = 0", "L = { −5 ; 3 }"]}, {"t": "Emma rechnet:", "l": ["die Klammer: 8 = x · ( x − 2 )", "x² − 2x − 8 = 0 → L = { −2 ; 4 }"], "tipp": "Wurde die ganze rechte Seite mal x genommen?", "sub": ["Was fehlt?", "Rechne richtig."], "tag": "v", "form": "kurz", "subform": ["kurz", "kurz"], "weg": ["a) Die ganze rechte Seite muss mal x: 8 = x · ( x − 2 )", "b) 8 = x² − 2x", "x² − 2x − 8 = 0", "x = ( 2 ± 6 ) : 2", "x = 4 oder x = −2"], "bsp": ["{8/x} = x − 2  | · x", "8 = x · x − 2"], "bspT": ""}, {"t": "Wiederholung aus Klasse 8: Löse.", "l": ["L = { 3 }", "L = { 4 }"], "tipp": "Auch die Zahl ohne Bruch wird mal den Hauptnenner genommen. Bei b) ist der Hauptnenner 2x.", "sub": ["{9/x} + 2 = 5", "{4/x} + {1/2} = {3/2}"], "tag": "w", "form": "voll", "subform": ["voll", "voll"], "weg": ["a) mal x: 9 + 2x = 5x", "9 = 3x", "x = 3", "b) Hauptnenner 2x: 8 + x = 3x", "8 = 2x", "x = 4"], "bsp": ["{6/x} + 1 = 4", "mal x: 6 + x = 4x", "6 = 3x", "x = 2"]}]}, "2": {"name": "Sicher rechnen", "aufg": [{"t": "Löse.", "l": ["L = { −2 ; 4 }", "L = { −1 ; 3 }", "L = { −3 ; 3 }"], "tipp": "Jeden Teil mal x nehmen. Bei c) fehlt nach dem Ordnen ein Stein.", "sub": ["x − {8/x} = 2", "{3/x} = x − 2", "2x = {18/x}"], "form": "voll", "subform": ["voll", "voll", "voll"], "weg": ["a) mal x: x² − 8 = 2x", "x² − 2x − 8 = 0", "x = 4 oder x = −2", "b) 3 = x · ( x − 2 )", "x² − 2x − 3 = 0", "x = ( 2 ± 4 ) : 2", "x = 3 oder x = −1", "c) 2x² = 18", "x² = 9", "x = 3 oder x = −3"], "bsp": ["x + {4/x} = 5", "mal x: x² + 4 = 5x", "x² − 5x + 4 = 0", "L = { 1 ; 4 }"]}, {"t": "Noah: „Bei 2x = {18/x} bekomme ich zwei Lösungen, bei {2/x} = 18 nur eine.“", "l": ["2x² = 18 – quadratisch", "2 = 18x – linear", "zwei bzw. eine"], "tipp": "Nimm jeweils mal x und schau, ob ein x² entsteht.", "sub": ["Was entsteht bei 2x = {18/x} nach dem Malnehmen?", "Und bei {2/x} = 18?", "Wie viele Lösungen jeweils?"], "tag": "v", "form": "kurz", "subform": ["kurz", "kurz", "kurz"], "weg": ["a) 2x · x = 18", "2x² = 18 – es entsteht x²: quadratisch", "b) 2 = 18 · x – kein x²: linear", "c) 2x² = 18", "x = ± 3 (zwei); 2 = 18x", "x = {1/9} (eine)"]}, {"t": "Wiederholung II.2c: Löse  x² + 10x = 24  mit quadratischer Ergänzung.", "l": ["L = { −12 ; 2 }"], "tipp": "Ecke 5² = 25.", "tag": "w", "form": "voll", "subform": null, "weg": ["x² + 10x − 24 = 0", "Ecke ( 10 : 2 )² = 25 ergänzen und abziehen: x² + 10x + 25 − 25 − 24 = 0", "( x + 5 )² − 49 = 0", "( x + 5 )² = 49", "x + 5 = 7 oder −7", "x = 2 oder x = −12"]}]}, "3": {"name": "Knifflig", "aufg": [{"t": "Löse. Achtung: Hier steht auch im Zähler eine Summe.", "l": ["L = { −1 ; 4 }", "L = { −6 ; 4 }", "L = { −1 ; 3 }"], "tipp": "Bei b) ist der Hauptnenner 2x.", "sub": ["{x + 4/x} = x − 2", "{12/x} − 1 = {x/2}", "{2x + 3/x} = x"], "form": "voll", "subform": ["voll", "voll", "voll"], "weg": ["a) x + 4 = x · ( x − 2 )", "x + 4 = x² − 2x", "x² − 3x − 4 = 0", "x = ( 3 ± 5 ) : 2", "x = 4 oder x = −1", "b) Hauptnenner 2x: 24 − 2x = x²", "x² + 2x − 24 = 0", "x = ( −2 ± 10 ) : 2", "x = 4 oder x = −6", "c) 2x + 3 = x²", "x² − 2x − 3 = 0", "x = ( 2 ± 4 ) : 2", "x = 3 oder x = −1"]}, {"t": "Ben:", "l": ["rechts fehlt die Klammer", "x + 4 = x² − 2x → L = { −1 ; 4 }"], "tipp": "Wurde die ganze rechte Seite mal x genommen?", "sub": ["Wo steckt der Fehler?", "Rechne richtig."], "tag": "v", "form": "kurz", "subform": ["kurz", "kurz"], "weg": ["a) Rechts muss die ganze Klammer mal x: x · ( x − 2 )", "b) x + 4 = x² − 2x", "x² − 3x − 4 = 0", "x = 4 oder x = −1"], "bsp": ["{x + 4/x} = x − 2  | · x", "x + 4 = x · x − 2"], "bspT": ""}, {"t": "Wiederholung II.3b: Für welche Zahl c hat  x² − 6x + c = 0  genau eine Lösung?", "l": ["c = 9"], "tipp": "D = 36 − 4c = 0.", "tag": "w", "form": "voll", "subform": null, "weg": ["D = 36 − 4c", "Genau eine Lösung: 36 − 4c = 0", "c = 9"]}]}}, "ha": [{"t": "Löse.", "l": ["L = { −2 ; 4 }", "L = { −1 ; 3 }", "L = { −3 ; 3 }"], "tipp": "Jeden Teil mal x nehmen. Bei c) fehlt nach dem Ordnen ein Stein.", "sub": ["x − {8/x} = 2", "{3/x} = x − 2", "2x = {18/x}"], "form": "voll", "subform": ["voll", "voll", "voll"], "weg": ["a) mal x: x² − 8 = 2x", "x² − 2x − 8 = 0", "x = 4 oder x = −2", "b) 3 = x · ( x − 2 )", "x² − 2x − 3 = 0", "x = ( 2 ± 4 ) : 2", "x = 3 oder x = −1", "c) 2x² = 18", "x² = 9", "x = 3 oder x = −3"], "bsp": ["x + {4/x} = 5", "mal x: x² + 4 = 5x", "x² − 5x + 4 = 0", "L = { 1 ; 4 }"], "_ha": "heute"}, {"t": "Noah: „Bei 2x = {18/x} bekomme ich zwei Lösungen, bei {2/x} = 18 nur eine.“", "l": ["2x² = 18 – quadratisch", "2 = 18x – linear", "zwei bzw. eine"], "tipp": "Nimm jeweils mal x und schau, ob ein x² entsteht.", "sub": ["Was entsteht bei 2x = {18/x} nach dem Malnehmen?", "Und bei {2/x} = 18?", "Wie viele Lösungen jeweils?"], "tag": "v", "form": "kurz", "subform": ["kurz", "kurz", "kurz"], "weg": ["a) 2x · x = 18", "2x² = 18 – es entsteht x²: quadratisch", "b) 2 = 18 · x – kein x²: linear", "c) 2x² = 18", "x = ± 3 (zwei); 2 = 18x", "x = {1/9} (eine)"], "_ha": "verstehen"}, {"t": "Wiederholung II.2c: Löse  x² + 10x = 24  mit quadratischer Ergänzung.", "l": ["L = { −12 ; 2 }"], "tipp": "Ecke 5² = 25.", "tag": "w", "form": "voll", "subform": null, "weg": ["x² + 10x − 24 = 0", "Ecke ( 10 : 2 )² = 25 ergänzen und abziehen: x² + 10x + 25 − 25 − 24 = 0", "( x + 5 )² − 49 = 0", "( x + 5 )² = 49", "x + 5 = 7 oder −7", "x = 2 oder x = −12"], "_ha": "früher"}, {"t": "★ freiwillig: Löse. Achtung: Hier steht auch im Zähler eine Summe.", "l": ["L = { −1 ; 4 }", "L = { −6 ; 4 }", "L = { −1 ; 3 }"], "tipp": "Bei b) ist der Hauptnenner 2x.", "sub": ["{x + 4/x} = x − 2", "{12/x} − 1 = {x/2}", "{2x + 3/x} = x"], "form": "voll", "subform": ["voll", "voll", "voll"], "weg": ["a) x + 4 = x · ( x − 2 )", "x + 4 = x² − 2x", "x² − 3x − 4 = 0", "x = ( 3 ± 5 ) : 2", "x = 4 oder x = −1", "b) Hauptnenner 2x: 24 − 2x = x²", "x² + 2x − 24 = 0", "x = ( −2 ± 10 ) : 2", "x = 4 oder x = −6", "c) 2x + 3 = x²", "x² − 2x − 3 = 0", "x = ( 2 ± 4 ) : 2", "x = 3 oder x = −1"], "_ha": "★ freiwillig"}], "zeitA": "In der Stunde: Aufgaben 1 bis 4 (ca. 15 Minuten), gemeinsam oder allein – wie die Lehrkraft es sagt.", "zeitP": "Arbeitsplan: ca. 20 Minuten je Niveau. Wer fertig ist, macht im nächsten Niveau weiter.", "zeitH": "Höchstens 15 Minuten (ca. 15 Minuten)."}]};
+// 16.11.2026 (Malte): Zeilenumbrüche nie mitten in „a = 8 m“ – geschützte Leerzeichen um =, ·, : und zwischen Zahl und Einheit
+const NB=s=>s.replace(/(\( [^()]{1,30} \)[²³]?)/g,m=>m.replace(/ /g,"\u00a0")).replace(/(\S) ([+−]) (?=\S)/g,"$1\u00a0$2\u00a0").replace(/(\d) (mm|cm|dm|km|m|€|%|ha|t|g|Fr\.|mAh|Räder|Kinder|Schritte)(?=[²³]?(?:[^A-Za-zäöü]|$))/g,"$1\u00a0$2").replace(/(\S) ([=·:<>≈]) (?=\S)/g,"$1\u00a0$2\u00a0").replace(/ (\?|\d)/g,(m,x)=>m);
+const esc=s=>NB(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/(^|[^A-Za-zäöüÄÖÜß])h_([abc])(?![A-Za-zäöüÄÖÜß])/g,"$1h<sub>$2</sub>").replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\[([+−])\]/g,'<span class="rot">$1</span>');
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
-const tagHtml=t=>t==="v"?'<span class="tag v">💡 Verständnis</span>':t==="w"?'<span class="tag w">↩ Wiederholung</span>':"";
+// 13.11.2026 (Malte): Wie viel ins Heft? Kurzform mit ▬ (eine Zeile) statt ✎ – ✎ heißt im Skript „schriftlich“.
+// Drei Formen, an jeder Aufgabe sichtbar (Expertise-Umkehr: Gerüst nur, wo es hilft)
+const FORM={voll:"☰ Rechenweg",kurz:"▬ Kurzform",blitz:"⚡ Blitz"};
+const formHtml=f=>f?`<span class="form ${f}">${FORM[f]}</span>`:"";
+const HEFT={voll:"Nummer, Gleichung abschreiben, jeder Umformungsschritt in eine eigene Zeile, am Ende die Lösungsmenge.",
+  kurz:"Nummer und eine Rechenzeile – bei „Entscheide“: deine Antwort und eine Begründung.",
+  blitz:"Nummer und nur das Ergebnis mit Einheit – im Kopf rechnen."};
+const tagHtml=t=>t==="v"?'<span class="tag v">💡 Verständnis</span>':t==="w"?'<span class="tag w">↩ Wiederholung</span>':t==="m"?'<span class="tag m">🔀 Mix: erst entscheiden</span>':"";   // „m“ seit 13.11.2026 (II.3b)
 // Farbmarkup [r:…] [g:…] [b:…] [o:…] [l:…] (nach esc, damit Brüche weiter funktionieren)
 const farbe=s=>s.replace(/\[([rgbol]):([^\]]+)\]/g,'<span class="c$1">$2</span>');
 function animTipp(zeilen){
@@ -124,15 +198,96 @@ function animTipp(zeilen){
   d.addEventListener("toggle",()=>{if(d.open)start();else clearTimeout(timer);});
   return d;
 }
-function aufgabe(nr,a){
-  let h=`<div class="kopf">Aufgabe ${nr}${tagHtml(a.tag)}</div><div class="txt">${esc(a.tag==="w"?a.t.replace(/^Wiederholung: /,""):a.t)}</div>`;
-  // 2.11.2026 (Malte): klar machen, dass Aufgabe + Rechenweg ins Heft gehören, nicht nur das Ergebnis
-  h+=`<div class="heft">✎ Ins Heft: ${a.tag==="v"?"Aufgabe kurz notieren, dann in ganzen Sätzen begründen bzw. richtig rechnen.":"erst die Aufgabe abschreiben, dann Schritt für Schritt rechnen."}</div>`;
-  if(a.sub)h+="<ol>"+a.sub.map((s,i)=>`<li><b class="tb">${"abcdefgh"[i]})</b>${esc(s)}</li>`).join("")+"</ol>";
+const ERG={};   // Ergebnisse der geprüften Felder: Schlüssel "Aufgabe★ 2 b" → true/false (erster Versuch)
+const ohneEinh=s=>String(s).replace(/\s*\(in [^)]*\)/g,"");   // Prozente: die Einheit steht im Heft, verglichen wird nur die Zahl
+const zahl=s=>{const m=String(s).replace(/[a-zA-Z]+[²³]?/g,"").replace(/\s/g,"").replace(",",".").match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN;};
+const gleich=(x,w)=>Math.abs(x-w)<=Math.max(0.011,Math.abs(w)*1e-6);
+// 19.11.2026 (Malte): Das Heft ist der Arbeitsort, die Seite ist Aufgabenblatt + Kontrolle (nicht Bettermarks). Deshalb KEINE Eingabefelder
+// an den Aufgaben – alles wird im Heft gerechnet, erst am Ende eines Blocks werden die Ergebnisse gesammelt verglichen (kontrolle()).
+// 26.11.2026 (Malte): „Kreuze an“ online → Entscheidung + Begründung ins Heft (angetippt wird nur beim Vergleichen)
+const entscheide=s=>{if(!/☐/.test(s))return s;
+  // Prozente (26.11.2026): Kontext vor „Kreuze an:“ bleibt; jede Ankreuz-Gruppe wird zu einer Frage „… a oder b?“; Entscheidung + Begründung ins Heft
+  const km=s.match(/^(.*?)(?:Kreuze an|Entscheide(?: und begründe)?)\s*:\s*(.*)$/);let pre="";
+  if(km&&!km[1].includes("☐")){pre=km[1];s=km[2];}
+  const t=s.trim();
+  if(/^☐/.test(t)&&t.split("☐").length===2)return pre+"Stimmt dieser Satz? „"+t.replace(/☐\s*/g,"").trim()+"“ Schreibe ja oder nein ins Heft und begründe.";
+  const teile=t.split("☐");let vor=teile[0].trim();const opts=teile.slice(1).map(x=>x.trim().replace(/[.,]$/,""));
+  if(opts.length===2&&/^ja$/i.test(opts[0])&&/^nein$/i.test(opts[1])){
+    const fr=vor.endsWith("?")?vor:(/^Das stimmt\.?$/.test(vor)||!vor)?"Stimmt das?":/^Das ist /.test(vor)?vor.replace(/^Das ist /,"Ist das ").replace(/\.$/,"")+"?":/^(\S+) hat recht\.?$/.test(vor)?vor.replace(/^(\S+) hat recht\.?$/,"Hat $1 recht?"):"Stimmt es: „"+vor.replace(/\.$/,"")+"“?";
+    return pre+fr+" Schreibe ja oder nein ins Heft und begründe.";}
+  if(!vor&&opts.length===2&&opts[0]==="stimmt"&&opts[1]==="stimmt nicht")return pre+"Stimmt die Aussage? Schreibe ja oder nein ins Heft und begründe.";
+  if(/\.$/.test(vor)&&/^weniger/.test(opts[0]||""))vor+=" Ist der neue Wert";
+  let out=vor,grp=[],rechnen=false;
+  function schliesse(fz){if(grp.length){out+=(out?" ":"")+(grp.length>1?grp.slice(0,-1).join(", ")+" oder "+grp[grp.length-1]:grp[0])+(fz?"?":"");grp=[];}}
+  teile.slice(1).forEach(p=>{p=p.trim();const m=p.match(/^(.*?)(,\s+|\.\s+)(.+)$/);
+    if(m&&!/^\(/.test(m[3])){grp.push(m[1].replace(/[.,]$/,""));const komma=m[2].startsWith(",");schliesse(!komma);const r=m[3].trim();
+      if(/\?|Kurzform|Rechne/.test(r)&&!r.includes("☐"))rechnen=true;out+=(komma?", ":" ")+(komma?r:r.replace(/^./,c=>c.toUpperCase()));}
+    else grp.push(p.replace(/[.,]$/,""));});
+  schliesse(true);
+  out=out.replace(/\s+\?/g,"?").replace(/\?\?/g,"?").replace(/ ,/g,",");
+  return pre+"Entscheide: "+out+(rechnen?" Schreibe deine Entscheidung und deine Rechnung ins Heft.":" Schreibe deine Antwort ins Heft und begründe sie in einem Satz.");
+};
+function aufgabe(nr,a,stufe,anzeige){
+  anzeige=anzeige??nr;
+  const gemischt=a.subform&&new Set(a.subform).size>1;
+  const kopfForm=!gemischt?formHtml(a.form):(a.subform[0]==="voll"&&a.subform.slice(1).every(f=>f!=="voll")?'<span class="form voll">☰ a)</span><span class="form kurz">▬ danach</span>':'<span class="form kurz">☰ / ▬ je Teilaufgabe</span>');
+  let h=`<div class="kopf">Aufgabe ${anzeige}${a.grundlage?'<span class="tag grund">Grundlage</span>':""}${tagHtml(a.tag)}${kopfForm}</div><div class="txt">${esc(ohneEinh(entscheide(a.tag==="w"?a.t.replace(/^Wiederholung: /,""):a.t)))}</div>`;
+  if(a.bild)h+=`<img class="foto" src="bild-pz/${a.bild}.webp" alt="" loading="lazy">`;
+  if(a.bsp)h+=`<div class="bsp">${a.bspT===""?"":"<b>"+(a.bspT||"Beispiel:")+"</b>"}${a.bsp.map(z=>"<div>"+esc(z)+"</div>").join("")}</div>`;   // QG 5.12.2026: Beispiel ein Schritt pro Zeile
+  if(a.svg)h+=`<div class="abild">${a.svg}</div>`;
+  h+=`<div class="heft">Ins Heft: ${a.subform&&a.subform.some(f=>f!==a.form)?"Das Zeichen an jeder Teilaufgabe sagt es dir: ☰ mit Formel, ▬ eine Zeile mit deinen Zahlen, ⚡ nur das Ergebnis.":(HEFT[a.form]||HEFT.voll)}</div>`;
+  // Einheit: Auswahl aus Länge/Fläche/Volumen in wechselnder Reihenfolge (13.11.2026) – jetzt in der Kontrolle
+  const einheit=(i)=>null;   // Prozente: keine Einheiten-Tasten
+  const feld=(i)=>{const u=einheit(i);
+    const knoepfe=u?["","²","³"].map(x=>u.basis+x).sort(()=>Math.random()-0.5).map(x=>`<button type="button" class="einh" data-u="${x}" aria-pressed="false">${x}</button>`).join(""):"";
+    return `<span class="eing" data-i="${i}"${u?` data-soll="${u.richtig}"`:""}><input inputmode="decimal" autocomplete="off" placeholder="Ergebnis">${knoepfe}<span class="mk"></span></span>`;};
+  const subSym=i=>(a.subform&&a.subform[i])?`<span class="form mini ${a.subform[i]}" title="${FORM[a.subform[i]]}">${FORM[a.subform[i]].split(" ")[0]}</span>`:"";
+  // Ankreuzen (a.kreuz aus kreuz.py): an der Aufgabe als Text (Antwort ins Heft), in der Kontrolle als Knöpfe
+  const kz=(s,i)=>{const t=esc(ohneEinh(s));const p=t.split("☐");let g=0,o=0,h2=`<span class="kzs" data-i="${i}">`+p[0];
+    p.slice(1).forEach(x=>{x=x.trim();let nach="";const mm=x.match(/^(.*?)([,.]\s+(?!\().+)$/);const k=mm?mm[1].length:-1;if(k>=0){nach=x.slice(k);x=x.slice(0,k);}
+      h2+=`<button type="button" class="kz" data-g="${g}" data-o="${o}" aria-pressed="false">${x.replace(/\.$/,"")}</button>`+(nach?nach+" ":" ");o++;if(nach){g++;o=0;}});
+    return h2+`<span class="mk"></span></span>`;};
+  if(a.sub)h+="<ol>"+a.sub.map((s,i)=>`<li><b class="tb">${"abcdefgh"[i]})</b>${subSym(i)}${esc(ohneEinh(entscheide(s)))}${a.subsvg&&a.subsvg[i]?`<div class="subbild">${a.subsvg[i]}</div>`:""}</li>`).join("")+"</ol>";
   if(a.tipp)h+=`<details class="tipp"><summary>💡 Tipp</summary><div>${esc(a.tipp)}</div></details>`;
   const e=el("div","aufg",h);
   if(a.anim)e.appendChild(animTipp(a.anim));
+  // Kontrollzeilen (werden von kontrolle() eingesammelt)
+  const n=a.sub?a.sub.length:1,zeilen=[];
+  for(let i=0;i<n;i++){const lab=`Aufgabe ${anzeige}${a.sub?" "+"abcdefgh"[i]+")":""}`;
+    if(a.check&&a.check[i]!=null)zeilen.push(`<div class="krow"><b>${lab}</b>${feld(i)}</div>`);
+    else if(a.kreuz&&a.kreuz[i])zeilen.push(`<div class="krow"><b>${lab}</b>${kz(a.sub?a.sub[i]:a.t,i)}</div>`);}
+  if(zeilen.length){
+    const c=el("div","kgr",zeilen.join(""));e.ctl=c;
+    c.querySelectorAll(".einh").forEach(b=>b.onclick=()=>{const f=b.parentNode;f.querySelectorAll(".einh").forEach(x=>x.setAttribute("aria-pressed",x===b));f.dataset.wahl=b.dataset.u;});
+    c.querySelectorAll(".kz").forEach(b=>b.onclick=()=>{const gr=[...b.parentNode.querySelectorAll(`.kz[data-g="${b.dataset.g}"]`)];
+      const an=b.getAttribute("aria-pressed")!=="true";if(gr.length>1)gr.forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",an);});
+    e.pruefe=()=>{let alle=0,rich=0;
+      c.querySelectorAll(".eing").forEach(f=>{const i=+f.dataset.i,w=a.check[i],x=zahl(f.querySelector("input").value),mk=f.querySelector(".mk");
+        if(isNaN(x)){mk.textContent="?";mk.className="mk";return;}
+        if(f.dataset.soll&&!f.dataset.wahl){mk.textContent="Einheit?";mk.className="mk";return;}
+        const zahlOk=gleich(x,w),einhOk=!f.dataset.soll||f.dataset.wahl===f.dataset.soll,ok=zahlOk&&einhOk;
+        mk.textContent=ok?"✓":(zahlOk?"✗ Einheit":"✗");mk.className="mk "+(ok?"ok":"no");alle++;if(ok)rich++;
+        const key=`${nr}${a.sub?" "+"abcdefgh"[i]:""}`;if(!(key in ERG))ERG[key]={ok,stufe};});
+      c.querySelectorAll(".kzs").forEach(z=>{const i=+z.dataset.i,soll=a.kreuz[i],mk=z.querySelector(".mk");
+        const gew=soll.map((_,g)=>[...z.querySelectorAll(`.kz[data-g="${g}"]`)].filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>+b.dataset.o));
+        const leer=soll.some((r,g)=>r.length&&!gew[g].length);if(leer){mk.textContent="?";mk.className="mk";return;}
+        const ok=soll.every((r,g)=>r.length===gew[g].length&&r.every(x=>gew[g].includes(x)));
+        mk.textContent=ok?"✓":"✗";mk.className="mk "+(ok?"ok":"no");alle++;if(ok)rich++;
+        const key=`${nr}${a.sub?" "+"abcdefgh"[i]:""}`;if(!(key in ERG))ERG[key]={ok,stufe};});
+      if(e.onGeprueft)e.onGeprueft(rich,alle);return [rich,alle];};
+  }
   return e;
+}
+// Ein Kontrollblock am Ende jedes Teils: zugeklappt, erst öffnen, wenn alles im Heft steht.
+function kontrolle(aufg,summe){
+  const mit=aufg.filter(e=>e.ctl);if(!mit.length)return el("div");
+  const d=el("details","kontrolle",`<summary>✔ Ergebnisse vergleichen<small>erst öffnen, wenn alle Aufgaben im Heft stehen</small></summary><p class="khin">Schau in dein Heft und gib nur die <b>Zahl</b> deines Endergebnisses ein bzw. tippe deine Antwort an.</p>`);
+  mit.forEach(e=>d.appendChild(e.ctl));
+  const b=el("button","pruef","Vergleichen");const erg=el("div","kerg");d.append(b,erg);
+  b.onclick=()=>{let r=0,n=0;mit.forEach(e=>{const [a,b2]=e.pruefe();r+=a;n+=b2;});
+    if(summe)summe(r,n);
+    erg.innerHTML=n?`<b>${r} von ${n}</b> stimmen. ${r<n?"Bei ✗: Rechnung im Heft suchen, den Fehler verbessern – dann hilft der Lösungsweg.":"Super!"}`:"Gib erst deine Ergebnisse aus dem Heft ein.";};
+  return d;
 }
 // Lösungen (15.10.2026, Malte): nach „Lösungen anzeigen“ erst die Aufgabe wählen – nie alle Lösungen auf einmal. Nur richtige Lösungen.
 function loesung(liste){
@@ -141,7 +296,8 @@ function loesung(liste){
   const f=el("div","frag",'<p>Stehen die Aufgabe und dein Rechenweg im Heft? Zu welcher Aufgabe möchtest du die Lösung sehen?</p>');f.hidden=true;
   const kn=el("div","lwahl"),w=el("div","loes");w.hidden=true;f.appendChild(kn);
   const zeile=([nr,a])=>{const l=a.sub?a.l.map((x,i)=>`${"abcdefgh"[i]}) ${esc(x)}`).join("&nbsp;&nbsp;&nbsp; "):a.l.map(esc).join("<br>");
-    const weg=a.weg?`<br><button class="wegbtn">Lösungsweg anzeigen</button><div class="weg" hidden>${a.weg.map(z=>"<div>"+esc(z)+"</div>").join("")}</div>`:"";
+    // 22.11.2026: Lösungsbild (z. B. eine mögliche Zerlegung) erscheint mit dem Lösungsweg
+    const weg=a.weg?`<br><button class="wegbtn">Lösungsweg anzeigen</button><div class="weg" hidden>${a.weg.map(z=>"<div>"+esc(z)+"</div>").join("")}${a.loesbild?`<div class="lbild">${a.loesbild}</div>`:""}</div>`:"";
     return `<div class="zeile"><b>Aufgabe ${nr}:</b> ${l}${a.idee?`<span class="warum">Warum: ${esc(a.idee)}</span>`:""}${weg}</div>`;};
   liste.forEach((e,i)=>{const k=el("button","",`Aufgabe ${esc(String(e[0]))}`);k.setAttribute("aria-pressed","false");
     k.onclick=()=>{kn.querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-pressed",j===i));w.innerHTML=zeile(e);w.hidden=false;
@@ -153,22 +309,100 @@ function loesung(liste){
 function teil(T){
   const root=el("section","teil");
   if(D.mehrteilig)root.appendChild(el("div","teilkopf",esc(T.name)));
-  root.appendChild(el("details","erin",`<summary>Erinnerung: Das brauchst du</summary><ul>${T.erinnerung.map(e=>"<li>"+esc(e)+"</li>").join("")}</ul>`));
-  root.appendChild(el("h2","","Aufgabe 1 · für alle"));
-  root.append(aufgabe(1,T.a1),loesung([[1,T.a1]]));
-  root.appendChild(el("h2","","Jetzt wählst du dein Niveau"));
-  const wahl=el("div","wahl"),st=el("div");root.append(wahl,st);
-  [["1","★"],["2","★★"],["3","★★★"]].forEach(([k,stern])=>{
+  // 20.11.2026 (Malte, Variante B): EINE Seite je Stunde mit drei Knöpfen in der Reihenfolge des Ablaufs –
+  // ✏️ In der Stunde (Aufgabe 1, Plenum) · 📋 Arbeitsplan (Niveau, abhaken; bei der letzten Stunde einer Figur gemischt = Übungsstunde) · 🏠 Hausaufgabe.
+  // Immer nur ein Teil sichtbar; #plan bzw. #ha in der Adresse öffnet direkt diesen Teil.
+  const reiter=el("div","reiter"),P={s:el("div","panel"),p:el("div","panel"),h:el("div","panel")};
+  const R={s:el("button","",`✏️&nbsp; In der Stunde<small>${(T.stunde||[]).length>1?"Aufgaben 1 bis "+T.stunde.length:"Aufgabe 1"} · für alle</small>`),
+           p:el("button","","📋&nbsp; Arbeitsplan<small>dein Niveau ★ / ★★ / ★★★</small>"),
+           h:el("button","","🏠&nbsp; Hausaufgabe<small>nur wenn aufgegeben · 15 min</small>")};
+  const hatP=T.stufen&&Object.keys(T.stufen).length>0,hatH=!!T.ha;
+  const zeige=w=>{for(const k in P){P[k].hidden=k!==w;R[k].setAttribute("aria-pressed",k===w);}};
+  const HASH={s:"#stunde",p:"#plan",h:"#ha"};
+  for(const k of ["s","p","h"]){if((k==="p"&&!hatP)||(k==="h"&&!hatH))continue;R[k].onclick=()=>{zeige(k);history.replaceState(null,"",HASH[k]);scrollTo(0,0);};reiter.append(R[k]);}
+  root.appendChild(reiter);
+  const hz=document.querySelector(".hz");if(hz)root.appendChild(hz);
+  root.append(P.s,P.p,P.h);
+  const so='<div class="sowie">So arbeitest du: <b>✏️ Alle Aufgaben im Heft rechnen</b> → <b>✔ danach mit „Lösungen anzeigen“ vergleichen</b> (unten). Das Tablet brauchst du zwischendurch nur für einen Tipp.</div>';
+  const blattSeite=Object.values(T.stufen||{}).some(v=>v.aufg.some(x=>x.blatt));   // 22.11.2026: Arbeitsplan = Kontrolle zum Übungsblatt im Skript
+  const soBlatt='<div class="sowie">So arbeitest du: <b>✏️ Zeichne und rechne auf dem Übungsblatt im Skript</b> (gleiche Nummern wie hier). Hier holst du dir nur einen <b>Tipp</b> und <b>✔ vergleichst am Ende deine Ergebnisse</b>. Unter „Lösungen“ siehst du auch ein Lösungsbild.</div>';
+  for(const k in P)P[k].insertAdjacentHTML("beforeend",(k==="p"&&blattSeite)?soBlatt:so);
+  // ---- ✏️ In der Stunde
+  P.s.appendChild(el("p","zeit",esc(T.zeitA||"")));
+  P.s.appendChild(el("details","erin",`<summary>Erinnerung: Das brauchst du</summary><ul>${T.erinnerung.map(e=>"<li>"+esc(e)+"</li>").join("")}</ul>`));
+  // 26.11.2026 (Malte): jeder Reiter beginnt bei Aufgabe 1; in der Stunde mehrere eigene Aufgaben statt einer Aufgabe mit a)–d)
+  const SA=T.stunde||[T.a1];
+  P.s.appendChild(el("h2","","In der Stunde · für alle"));
+  const SU=SA.map((a,i)=>aufgabe("S"+(i+1),a,"1",String(i+1)));SU.forEach(x=>P.s.appendChild(x));
+  const empf=el("div","empf");empf.hidden=true;
+  P.s.append(kontrolle(SU,(r,n)=>empfehle(r,n)),empf,loesung(SA.map((a,i)=>[String(i+1),a])));
+  // ---- 📋 Arbeitsplan
+  const wahl=el("div","wahl"),st=el("div");
+  if(hatP){P.p.appendChild(el("p","zeit",esc(T.zeitP||"")));
+    P.p.appendChild(el("details","erin",`<summary>Erinnerung: Das brauchst du</summary><ul>${T.erinnerung.map(e=>"<li>"+esc(e)+"</li>").join("")}</ul>`));
+    P.p.appendChild(el("h2","","Wähle dein Niveau"));P.p.append(wahl,st);}
+  let PL={};try{PL=JSON.parse(localStorage.getItem(KEY+"-plan")||"{}");}catch(e){}
+  const merke=()=>{try{localStorage.setItem(KEY+"-plan",JSON.stringify(PL));}catch(e){}};
+  const STUFEN=[["1","★"],["2","★★"],["3","★★★"]].filter(([k])=>T.stufen&&T.stufen[k]);
+  const knopf={};
+  STUFEN.forEach(([k,stern],si)=>{
     const s=T.stufen[k];
-    const b=el("button","",`${stern}  ${esc(s.name)}<small>${D.untertitel[k-1]}</small>`);b.setAttribute("aria-pressed","false");
+    const b=el("button","",`${stern}  ${esc(s.name)}<small>${D.untertitel[k-1]}</small>`);b.setAttribute("aria-pressed","false");b.dataset.k=k;knopf[k]=b;
     const sec=el("section","stufe");sec.hidden=true;
     sec.appendChild(el("h2","",esc(stern+"  "+s.name)));
-    s.aufg.forEach((a,i)=>sec.appendChild(aufgabe(stern+" "+(i+2),a)));
-    sec.appendChild(loesung(s.aufg.map((a,i)=>[stern+" "+(i+2),a])));
+    // Abhakliste: was im Heft fertig ist, tippt der Schüler ab – keine Eingabe nötig
+    const nr=s.aufg.map((a,i)=>stern+" "+(i+1));   // 26.11.2026: Arbeitsplan beginnt mit Aufgabe 1 (Grundlage)
+    const liste=el("div","plan",`<div class="planti">Mein Arbeitsplan – abhaken, was im Heft fertig ist:</div>`);
+    nr.forEach(n=>{const c=el("button","pk",`Aufgabe ${esc(n)}`);c.type="button";c.setAttribute("aria-pressed",!!PL[n]);
+      c.onclick=()=>{PL[n]=!PL[n];c.setAttribute("aria-pressed",PL[n]);merke();};liste.appendChild(c);});
+    sec.appendChild(liste);
+    const AU=s.aufg.map((a,i)=>aufgabe(nr[i],a,stern));AU.forEach(x=>sec.appendChild(x));sec.appendChild(kontrolle(AU));
+    const lz=loesung(s.aufg.map((a,i)=>[nr[i],a]));sec.appendChild(lz);
+    const kb=el("button","kartebtn","📋 Ergebnis-Karte");lz.appendChild(kb);const kk=el("div");sec.appendChild(kk);
+    kb.onclick=()=>{kk.innerHTML="";kk.appendChild(karte(stern));};
+    const nx=STUFEN[si+1];
+    if(nx){const w=el("button","weiterniv",`Fertig? → weiter mit ${nx[1]} ${esc(T.stufen[nx[0]].name)}`);w.onclick=()=>{knopf[nx[0]].click();scrollTo(0,0);};sec.appendChild(w);}
     b.onclick=()=>{wahl.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));st.querySelectorAll(".stufe").forEach(x=>x.hidden=x!==sec);};
     wahl.appendChild(b);st.appendChild(sec);
   });
+  // ---- 🏠 Hausaufgabe (13.11.2026): heute · früher · verstehen, ★ freiwillig, höchstens 15 Minuten
+  if(hatH){const ha=el("section","hakasten");P.h.appendChild(ha);
+    ha.appendChild(el("h2","","🏠 Hausaufgabe"));
+    ha.appendChild(el("div","hinweis",'Drei kurze Aufgaben: <b>eine von heute, eine von früher, eine zum Verstehen</b>. Die ★-Aufgabe ist freiwillig. <b>Höchstens 15 Minuten</b> – dann hörst du auf und schreibst eine Hänge-Zeile. Das Zeichen an der Aufgabe (☰ Rechenweg · ▬ Kurzform · ⚡ Blitz) sagt dir, was ins Heft kommt.'));
+    ha.appendChild(uhr());
+    const HU=T.ha.map((a,i)=>aufgabe("H"+(i+1),a,"H",String(i+1)));HU.forEach(x=>ha.appendChild(x));ha.appendChild(kontrolle(HU));
+    const lz=loesung(T.ha.map((a,i)=>[String(i+1),a]));ha.appendChild(lz);
+    const kb=el("button","kartebtn","📋 Ergebnis-Karte Hausaufgabe");lz.appendChild(kb);const kk=el("div");ha.appendChild(kk);
+    kb.onclick=()=>{kk.innerHTML="";kk.appendChild(karte("H"));};}
+  zeige(location.hash==="#ha"&&hatH?"h":(location.hash==="#plan"&&hatP?"p":"s"));
+  // Niveau-Empfehlung aus Aufgabe 1 → Knopf Arbeitsplan (die Wahl bleibt beim Schüler)
+  function empfehle(rich,alle){if(!alle)return;const k=rich===alle?"3":(rich>=alle/2?"2":"1");const sn=["","★","★★","★★★"][k];
+    empf.hidden=false;empf.innerHTML=`In der Stunde: <b>${rich} von ${alle}</b> richtig. Wir empfehlen dir im <b>📋 Arbeitsplan</b> das Niveau <b>${sn}</b>. Du darfst trotzdem selbst wählen.`;
+    wahl.querySelectorAll("button").forEach(x=>{const alt=x.querySelector(".badge");if(alt)alt.remove();if(x.dataset.k===k)x.insertAdjacentHTML("beforeend",'<span class="badge">empfohlen</span>');});};
   return root;
+}
+// 15-Minuten-Uhr (Hausaufgabe nach Zeit, Konzept 5a)
+function uhr(){
+  const u=el("div","uhr",'<span>⏱ Hausaufgabe: <b>höchstens 15 Minuten</b>, dann aufhören.</span><span class="zeit">15:00</span><button>Uhr starten</button>');
+  const z=u.querySelector(".zeit"),b=u.querySelector("button");let ende=0,t=null;
+  const tick=()=>{const r=Math.max(0,Math.round((ende-Date.now())/1000));z.textContent=`${Math.floor(r/60)}:${String(r%60).padStart(2,"0")}`;
+    if(r<=0){clearInterval(t);u.classList.add("um");z.textContent="Zeit um – hör auf. Schreib ggf. eine Hänge-Zeile.";b.textContent="Neu starten";}};
+  b.onclick=()=>{clearInterval(t);u.classList.remove("um");ende=Date.now()+15*60000;b.textContent="Neu starten";tick();t=setInterval(tick,1000);};
+  return u;
+}
+// Ergebnis-Karte: kein Name, kein Server – die Lehrkraft schaut in der Folgestunde aufs Tablet
+const KEY="karte-"+location.pathname.split("/").pop();
+function karte(stern){
+  const jetzt=new Date();let alt={};try{alt=JSON.parse(localStorage.getItem(KEY)||"{}");}catch(e){}
+  const zeilen=Object.entries(ERG).filter(([k,v])=>v.stufe===stern||v.stufe==="1").map(([k,v])=>`<span class="${v.ok?"ok":"no"}">${v.ok?"✓":"✗"}</span> Aufgabe ${esc(k.replace(/^1 /,"1 "))}`);
+  const c=el("div","ekarte",`<h3>Ergebnis-Karte · ${esc(D.titel)} · Stufe ${stern}</h3>`+
+    `<div>${jetzt.toLocaleDateString("de-DE")} · ${jetzt.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})}</div>`+
+    `<div>${zeilen.length?zeilen.join("<br>"):"Noch keine Ergebnisse geprüft."}</div>`+
+    `<div style="margin-top:8px"><b>Hänge-Zeile</b> (wo genau hängst du – und warum?)</div><textarea placeholder="Ich hänge bei Aufgabe …, weil …"></textarea>`);
+  const ta=c.querySelector("textarea");ta.value=alt.haenge||"";
+  ta.oninput=()=>{try{localStorage.setItem(KEY,JSON.stringify({haenge:ta.value,erg:ERG,stufe:stern,zeit:Date.now()}));}catch(e){}};
+  try{localStorage.setItem(KEY,JSON.stringify({haenge:ta.value,erg:ERG,stufe:stern,zeit:Date.now()}));}catch(e){}
+  return c;
 }
 const box=document.getElementById("teile"),secs=D.teile.map(teil);
 secs.forEach(s=>box.appendChild(s));
