@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tipp: Wertetabelle ausrechnen</title>
+<!-- III.1 Check-in ④ (11.12.2026, Malte): Animation läuft von selbst ab (kein Durchklicken), Pause-Knopf, Lesezeit 1,5 s + 80 ms je Zeichen.
+     Anderes Beispiel als im Skript (dort 2 · x + 6, x = 0 bis 4): hier 3 · x + 2 mit x = 1, 2, 3. x-Wert wird markiert, fliegt in die Rechnung, Ergebnis fliegt in die Tabelle. -->
+<style>
+  :root{--ink:#1b2a3a;--acc:#1f4e79;--bg:#f4f7fb;--line:#c9d6e5;--lila:#6d4a9e;--x:#1565c0;--y:#2e7d32;--mark:#fff3a6}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  header{padding:12px 16px;background:var(--lila);color:#fff} header h1{margin:0;font-size:21px}
+  main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+  .karte{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .achtung{font-size:16px;color:var(--lila);font-weight:700;margin-bottom:10px}
+  table{border-collapse:collapse;width:100%;font-size:26px;text-align:center}
+  td{border:2px solid #9fb3c8;height:62px;width:22%;position:relative}
+  td.kopf{font-weight:800;background:#f6f8fb;width:34%}
+  tr.xz td{color:var(--x);font-weight:700} tr.yz td{color:var(--y);font-weight:700}
+  td.mark{background:var(--mark);outline:4px solid #e0c200;outline-offset:-4px}
+  .rechnung{min-height:150px;margin:18px 0 6px;font-size:32px;line-height:1.5;text-align:center;font-variant-numeric:tabular-nums}
+  .rechnung .xv{color:var(--x);font-weight:800;display:inline-block;min-width:.8em;border-radius:6px;transition:background .4s}
+  .rechnung .xv.leer{background:var(--mark)}
+  .rechnung .erg{color:var(--y);font-weight:800}
+  .flieg{position:absolute;font-size:32px;font-weight:800;transition:left 1.2s ease-in-out,top 1.2s ease-in-out;pointer-events:none;z-index:5}
+  .text{min-height:70px;font-size:22px;line-height:1.4;background:#f1eaf8;border:1px solid #b79bd6;border-radius:12px;padding:10px 14px;margin:12px 0}
+  button{font:inherit;font-size:18px;font-weight:700;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+  button.haupt{background:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+<header><h1>Tipp: Werte für x einsetzen</h1></header>
+<main>
+  <div class="karte" id="karte">
+    <div class="achtung">Achtung: Beispiel mit anderen Zahlen als in deiner Aufgabe!</div>
+    <table><tr class="xz"><td class="kopf">x</td><td id="x1">1</td><td id="x2">2</td><td id="x3">3</td></tr>
+      <tr class="yz"><td class="kopf">3 · x + 2</td><td id="y1"></td><td id="y2"></td><td id="y3"></td></tr></table>
+    <div class="rechnung" id="rech"></div>
+  </div>
+  <div class="text" id="text">Die Animation startet gleich von selbst.</div>
+  <button class="haupt" id="pause">⏸ Pause</button> <button id="neu">↺ Nochmal</button>
+</main>
+<script>
+const $=id=>document.getElementById(id),karte=$("karte"),rech=$("rech"),text=$("text");
+let pausiert=false,lauf=0;
+const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf;(function t(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;r<=0?res():requestAnimationFrame(t);})(last);});
+const lies=t=>1500+80*t.replace(/<[^>]+>/g,"").length;
+async function sage(t){text.innerHTML=t;await warte(lies(t));}
+function pos(e){const a=e.getBoundingClientRect(),k=karte.getBoundingClientRect();return {x:a.left-k.left+a.width/2,y:a.top-k.top+a.height/2};}
+async function fliege(txt,von,nach,farbe){   // Zahl fliegt von einem Element zu einem anderen
+  const f=document.createElement("div");f.className="flieg";f.style.color=farbe;f.textContent=txt;karte.appendChild(f);
+  const a=pos(von),b=pos(nach);f.style.left=(a.x-f.offsetWidth/2)+"px";f.style.top=(a.y-f.offsetHeight/2)+"px";
+  await warte(60);f.style.left=(b.x-f.offsetWidth/2)+"px";f.style.top=(b.y-f.offsetHeight/2)+"px";await warte(1400);f.remove();
+}
+async function fall(i,x,lang){
+  const xc=$("x"+i),yc=$("y"+i);xc.classList.add("mark");
+  if(lang)await sage(`Wir beginnen mit <b>x = ${x}</b>. Die Zahl wird markiert.`);else await sage(`Jetzt <b>x = ${x}</b>.`);
+  rech.innerHTML=`3 · <span class="xv" id="ziel">x</span> + 2`;
+  if(lang)await sage("Unten steht die Rechnung. Die Zahl wandert genau an die Stelle von <b style='color:#1565c0'>x</b> und ersetzt es.");
+  $("ziel").classList.add("leer");await warte(500);
+  await fliege(String(x),xc,$("ziel"),"#1565c0");$("ziel").textContent=x;$("ziel").classList.remove("leer");
+  await warte(600);
+  if(lang)await sage("Punkt vor Strich: Erst mal rechnen.");
+  rech.innerHTML+=`<br>= ${3*x} + 2`;await warte(lies(`= ${3*x} + 2`));
+  if(lang)await sage("Dann plus rechnen.");
+  rech.innerHTML+=`<br>= <span class="erg" id="erg">${3*x+2}</span>`;await warte(1500);
+  if(lang)await sage("Das Ergebnis ist der <b style='color:#2e7d32'>y-Wert</b>. Er kommt in die Tabelle – genau unter das x.");
+  await fliege(String(3*x+2),$("erg"),yc,"#2e7d32");yc.textContent=3*x+2;xc.classList.remove("mark");await warte(900);
+}
+async function spiel(){
+  lauf++;pausiert=false;$("pause").textContent="⏸ Pause";
+  for(const i of [1,2,3]){$("y"+i).textContent="";$("x"+i).classList.remove("mark");}rech.innerHTML="";
+  await sage("Oben stehen die <b style='color:#1565c0'>x-Werte</b>. Darunter kommen die <b style='color:#2e7d32'>y-Werte</b>: das Ergebnis von 3 · x + 2.");
+  await fall(1,1,true);await fall(2,2,false);await fall(3,3,false);
+  rech.innerHTML="";
+  text.innerHTML="<b>Jetzt du:</b> Rechne im Skript 2 · x + 6 aus – genauso: x-Wert nehmen, an die Stelle von x setzen, erst mal, dann plus, Ergebnis unter das x.";
+}
+$("pause").onclick=()=>{pausiert=!pausiert;$("pause").textContent=pausiert?"▶ Weiter":"⏸ Pause";};
+$("neu").onclick=spiel;
+setTimeout(spiel,1200);
+</script>
+</body>
+</html>

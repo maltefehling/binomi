@@ -50,11 +50,11 @@ function grund(){
   mk("line",{x1:X(8),y1:Y(0),x2:X(8),y2:Y(100)-20,stroke:"#000","stroke-width":2.5});
   for(let t=8;t<=18;t++)mk("text",{x:X(t),y:Y(0)+24,"font-size":17,"text-anchor":"middle"},t);
   for(let p=0;p<=100;p+=10)mk("text",{x:X(8)-10,y:Y(p)+6,"font-size":17,"text-anchor":"end"},p);
-  window.xt=mk("text",{x:X(13),y:Y(0)+52,"font-size":20,"font-weight":700,"text-anchor":"middle",fill:"#1f4e79"},"Uhrzeit (x-Achse)");
-  window.yt=mk("text",{x:22,y:Y(50),"font-size":20,"font-weight":700,"text-anchor":"middle",fill:"#1f4e79",transform:`rotate(-90 22 ${Y(50)})`},"Akku in % (y-Achse)");
+  window.xt=mk("text",{x:X(13),y:Y(0)+52,"font-size":20,"font-weight":700,"text-anchor":"middle",fill:"#1565c0"},"Uhrzeit (x-Achse)");
+  window.yt=mk("text",{x:22,y:Y(50),"font-size":20,"font-weight":700,"text-anchor":"middle",fill:"#2e7d32",transform:`rotate(-90 22 ${Y(50)})`},"Akku in % (y-Achse)");
   window.weg=mk("polyline",{points:"",fill:"none",stroke:"#1f4e79","stroke-width":5,"stroke-linejoin":"round"});
   window.hilf=mk("g",{});
-  window.pkt=mk("circle",{cx:X(8),cy:Y(100),r:9,fill:"#e07b00",stroke:"#fff","stroke-width":2});
+  window.pkt=mk("circle",{cx:X(8),cy:Y(100),r:10,fill:"#1f4e79",stroke:"#ffd60a","stroke-width":4});
 }
 const uhr=document.getElementById("uhr"),fuell=document.getElementById("fuell"),proz=document.getElementById("proz"),text=document.getElementById("text");
 const losB=document.getElementById("los"),pauseB=document.getElementById("pause");
@@ -75,21 +75,21 @@ async function fahre(von,bis,pts){   // 1 Stunde ≈ 1,6 s, ruhig
   const c=document.createElementNS(NS,"circle");c.setAttribute("cx",X(bis[0]));c.setAttribute("cy",Y(bis[1]));c.setAttribute("r",5);c.setAttribute("fill","#1f4e79");svg.insertBefore(c,hilf);
 }
 function hilfslinien(t,p,label){
-  hilf.innerHTML="";const g=(n,a,tx)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;hilf.appendChild(e);};
-  g("line",{x1:X(t),y1:Y(0),x2:X(t),y2:Y(p),stroke:"#e07b00","stroke-width":3,"stroke-dasharray":"8 6"});
-  g("line",{x1:X(8),y1:Y(p),x2:X(t),y2:Y(p),stroke:"#e07b00","stroke-width":3,"stroke-dasharray":"8 6"});
-  if(label){g("rect",{x:X(t)+12,y:Y(p)-46,width:150,height:36,rx:8,fill:"#fff",stroke:"#e07b00","stroke-width":2});g("text",{x:X(t)+87,y:Y(p)-20,"font-size":22,"font-weight":800,"text-anchor":"middle",fill:"#e07b00"},label);}
+  hilf.innerHTML="";const g=(n,a,tx)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;hilf.appendChild(e);return e;};
+  g("line",{x1:X(t),y1:Y(0),x2:X(t),y2:Y(p),stroke:"#1565c0","stroke-width":3,"stroke-dasharray":"8 6"});
+  g("line",{x1:X(8),y1:Y(p),x2:X(t),y2:Y(p),stroke:"#2e7d32","stroke-width":3,"stroke-dasharray":"8 6"});
+  if(label){g("rect",{x:X(t)+12,y:Y(p)-46,width:150,height:36,rx:8,fill:"#fff",stroke:"#1f4e79","stroke-width":2});const tx=g("text",{x:X(t)+87,y:Y(p)-20,"font-size":22,"font-weight":800,"text-anchor":"middle",fill:"#1f4e79"});tx.innerHTML=label;}
 }
 async function spiel(){
   lauf++;pausiert=false;pauseB.disabled=false;pauseB.textContent="⏸ Pause";losB.textContent="↺ Nochmal";
   grund();const pts=[[8,100]];zeig(8,100,[]);
-  xt.setAttribute("fill","#e07b00");await sage("Nach <b>rechts</b> läuft die <b>Uhrzeit</b>. Das ist die <b>x-Achse</b>.");xt.setAttribute("fill","#1f4e79");
-  yt.setAttribute("fill","#e07b00");await sage("Nach <b>oben</b> steht, wie voll der <b>Akku</b> ist. Das ist die <b>y-Achse</b>.");yt.setAttribute("fill","#1f4e79");
-  await sage("Um 8 Uhr ist Emmas Handy ganz voll. Der orange Punkt zeigt den Akku – und läuft mit der Uhr nach rechts.");
+  xt.setAttribute("font-size",26);await sage("Nach <b>rechts</b> läuft die <b>Uhrzeit</b>. Das ist die <b style='color:#1565c0'>x-Achse</b> (blau).");xt.setAttribute("font-size",20);
+  yt.setAttribute("font-size",26);await sage("Nach <b>oben</b> steht, wie voll der <b>Akku</b> ist. Das ist die <b style='color:#2e7d32'>y-Achse</b> (grün).");yt.setAttribute("font-size",20);
+  await sage("Um 8 Uhr ist Emmas Handy ganz voll. Der dicke Punkt mit gelbem Rand zeigt den Akku – und läuft mit der Uhr nach rechts.");
   await fahre(D[0],D[1],pts);
-  hilfslinien(10,60,"( 10 | 60 )");
-  await sage("Halt! Es ist <b>10 Uhr</b> – der Akku hat noch <b>60 %</b>.",400);
-  await sage("Erst die Uhrzeit (x), dann der Akku (y): Der Punkt heißt <b>( 10 | 60 )</b>.",400);
+  hilfslinien(10,60,'( <tspan fill="#1565c0">10</tspan> | <tspan fill="#2e7d32">60</tspan> )');
+  await sage("Halt! Es ist <b style='color:#1565c0'>10 Uhr</b> – der Akku hat noch <b style='color:#2e7d32'>60 %</b>.",400);
+  await sage("Erst die Uhrzeit (x), dann der Akku (y): Der Punkt heißt <b>( <span style='color:#1565c0'>10</span> | <span style='color:#2e7d32'>60</span> )</b>.",400);
   hilf.innerHTML="";
   await sage("Schau weiter zu: Wie bewegt sich der Punkt, wenn sich der Akku verändert?");
   for(let i=1;i<D.length-1;i++)await fahre(D[i],D[i+1],pts);
