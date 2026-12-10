@@ -53,7 +53,7 @@ function bildZustand(k){const on=(id,b)=>document.getElementById(id).style.opaci
 
 
 "use strict";
-const S=[["", "Der Teil ist bekannt: 45 € sind 15 %. Die 45 stehen unten, die 15 oben – an derselben Stelle.", false], ["", "Gesucht ist das Ganze. Das Ganze gehört immer zu 100 %. Dorthin kommt das „?“.", true], ["45 € : 15 = 3 €", "Runter auf 1 %: Von 15 % zu 1 % teilst du durch 15 – oben und unten. 1 % sind 3 €.", true], ["3 € · 100 = 300 €", "Hoch auf 100 %: mal 100 – oben und unten. Das Ganze sind 300 €.", true], ["", "Probe: 15 % von 300 € sind 3 € · 15 = 45 €. Das passt.", false]];
+const S=[["", "Der Teil ist bekannt: 45 € sind 15 %. Die 45 stehen unten, die 15 oben – an derselben Stelle.", false], ["", "Gesucht ist das Ganze. Das Ganze gehört immer zu 100 %. Dorthin kommt das „?“.", true], ["45 € : 15 = 3 €", "Runter auf 1 %: Von 15 % zu 1 % teilst du durch 15 – oben und unten. 1 % sind 3 €.", true], ["3 € · 100 = 300 €", "Hoch auf 100 %: mal 100 – oben und unten. Das Ganze sind 300 €.", true], ["", "Prüfe am Streifen: Unter 100 steht jetzt die größte Zahl (300 € > 45 €). Das Ganze ist größer als der Teil – das passt.", false]];
 const cap=document.getElementById("cap"),du=document.getElementById("du"),Z=[...document.querySelectorAll(".z")],pb=document.getElementById("pause");
 let n=0,timer=null,steht=false;
 const lese=t=>1500+80*t.length;            // Lesezeit nach Textlänge (Regel 16.10.2026)
