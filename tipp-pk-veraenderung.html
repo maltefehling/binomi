@@ -40,8 +40,8 @@
   <div class="cap" id="cap"></div>
   <div class="tafel"><div class="z">&nbsp;</div>
     <div class="z">&nbsp;</div>
-    <div class="z">100 : 800 = 0,125</div>
-    <div class="z">0,125 · 1000 = 125</div>
+    <div class="z">100 : 800 → im Display stehen lassen</div>
+    <div class="z">Display · 1000 = 125</div>
     <div class="z">125 % − 100 % = 25 %</div></div>
   <div class="du" id="du"><b>Jetzt du:</b> Schreibe bei deiner Aufgabe zuerst das ältere Jahr unter 100 %. Rechne dann runter auf 1 und hoch auf den neuen Wert. Vergleiche am Ende mit 100 %.</div>
 </main>
@@ -53,7 +53,7 @@ function bildZustand(k){const on=(id,b)=>document.getElementById(id).style.opaci
 
 
 "use strict";
-const S=[["", "Zuerst die Frage: Welches Jahr ist die 100 %? Das ältere Jahr – von dort aus wächst die Zahl. Also stehen die 800 Eis von 2024 unter 100.", false], ["", "2025 sind es mehr Eis. Der Streifen wird länger als 100 %. Die 1000 stehen am Ende, oben steht das „?“.", true], ["100 : 800 = 0,125", "Runter auf 1 Eis: geteilt durch 800 – oben und unten. Das Ergebnis lässt du im Taschenrechner stehen.", true], ["0,125 · 1000 = 125", "Hoch auf 1000 Eis: mal 1000 – oben und unten. Der neue Wert sind 125 %.", true], ["125 % − 100 % = 25 %", "Vergleiche mit 100 %: Es sind 25 % mehr als 2024.", false]];
+const S=[["", "Zuerst die Frage: Welches Jahr ist die 100 %? Das ältere Jahr – von dort aus wächst die Zahl. Also stehen die 800 Eis von 2024 unter 100.", false], ["", "2025 sind es mehr Eis. Der Streifen wird länger als 100 %. Die 1000 stehen am Ende, oben steht das „?“.", true], ["100 : 800 → im Display stehen lassen", "Runter auf 1 Eis: geteilt durch 800 – oben und unten. Das Ergebnis lässt du im Taschenrechner stehen.", true], ["Display · 1000 = 125", "Hoch auf 1000 Eis: mal 1000 – oben und unten. Der neue Wert sind 125 %.", true], ["125 % − 100 % = 25 %", "Vergleiche mit 100 %: Es sind 25 % mehr als 2024.", false]];
 const cap=document.getElementById("cap"),du=document.getElementById("du"),Z=[...document.querySelectorAll(".z")],pb=document.getElementById("pause");
 let n=0,timer=null,steht=false;
 const lese=t=>1500+80*t.length;            // Lesezeit nach Textlänge (Regel 16.10.2026)
