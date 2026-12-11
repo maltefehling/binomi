@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tipp: Welches Jahr ist die 100 %?</title>
+<!-- Prozent für die Prüfung (Kl. 10): Tipp-Seite, gebaut mit tipp_pk_bau.py. -->
+<style>
+  :root{--tipp:#6d4a9e;--tippH:#f1eaf8;--tippL:#b79bd6;--ink:#1b2a3a;--muted:#5b6b7c;--bg:#f7f4fb;--line:#d8cce8;--a:#2e5d9f;--hl:#c0700f}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+  button{font:inherit;touch-action:manipulation}
+  header{padding:12px 16px;background:var(--tipp);color:#fff} header h1{font-size:20px;margin:0}
+  main{padding:12px 16px 24px;max-width:860px;margin:0 auto}
+  .start{font-size:19px;color:var(--tipp);font-weight:700;margin:4px 0 10px}
+  .knoepfe{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .knoepfe button{flex:1 1 150px;min-height:52px;border-radius:12px;font-size:18px;font-weight:700;border:2px solid var(--tipp);background:#fff;color:var(--tipp)}
+  .knoepfe button.haupt{background:var(--tipp);color:#fff}
+  .bild{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px}
+  .bild svg{width:100%;height:auto;display:block}
+  .cap{background:#fff;border:2px solid var(--tippL);border-radius:12px;padding:10px 14px;font-size:21px;line-height:1.45;min-height:64px;margin-bottom:10px}
+  .tafel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px;min-height:40px}
+  .z{font-size:27px;line-height:1.6;opacity:0;transition:opacity .6s;font-variant-numeric:tabular-nums}
+  .z.da{opacity:1} .z.neu{color:var(--tipp)}
+  .hl{color:var(--hl);font-weight:800}
+  .du{display:none;margin-top:14px;background:var(--tippH);border:1px solid var(--tippL);border-radius:12px;padding:10px 14px;font-size:19px;line-height:1.45}
+  .du.da{display:block}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:14px 0}
+  .geo,.sichtbar{transition:transform 1.4s ease, opacity .8s}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.15;margin:0 4px}
+  .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 6px}
+</style>
+</head>
+<body>
+<header><h1>Tipp: Welches Jahr ist die 100 %?</h1></header>
+<main>
+  <div class="start">Beispiel mit anderen Zahlen:  Ein Eiscafé verkaufte 2024 genau 800 Eis, 2025 waren es 1000 Eis. Um wie viel Prozent ist die Zahl gestiegen?</div>
+  <div class="knoepfe"><button class="haupt" id="play">▶ Abspielen</button><button id="pause">⏸ Pause</button></div>
+  <div class="bild"><svg viewBox="0 0 760 340" aria-label="Streifen: 800 Eis sind 100 Prozent, 1000 Eis sind gesucht in Prozent"><defs><marker id="pf6d4a9e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4a9e"/></marker></defs><rect x="82" y="150" width="480" height="50" fill="#8fc77f"/><g id="dran" class="sichtbar" style="opacity:0"><rect x="562" y="150" width="120.0" height="50" fill="#f2c48d" stroke="#3b4a5a" stroke-width="3"/><text x="682.0" y="222" text-anchor="middle" font-size="20" font-weight="800" fill="#2e7d32">1000</text></g><text id="q" class="sichtbar" style="opacity:0" x="682.0" y="140" text-anchor="middle" font-size="20" font-weight="800" fill="#c0700f">?</text><text id="p125" class="sichtbar" style="opacity:0" x="682.0" y="140" text-anchor="middle" font-size="20" font-weight="800" fill="#c0700f">125</text><line id="eins" class="sichtbar" style="opacity:0" x1="103.6" y1="150" x2="103.6" y2="200" stroke="#3b4a5a" stroke-width="2.5"/><rect x="82" y="150" width="480" height="50" fill="none" stroke="#3b4a5a" stroke-width="3"/><text x="4" y="140" font-size="15" fill="#c0700f">in %</text><text x="4" y="222" font-size="15" fill="#1b2a3a">Eis</text><text x="82" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#c0700f">0</text><text x="562" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="#c0700f">100</text><text x="562" y="222" text-anchor="middle" font-size="20" font-weight="800" fill="#2e5d9f">800</text><text x="562" y="246" text-anchor="middle" font-size="15" fill="#2e5d9f">(2024)</text><text id="u1" class="sichtbar" style="opacity:0" x="105.6" y="222" text-anchor="middle" font-size="16" font-weight="700">1</text><g id="b1o" class="sichtbar" style="opacity:0"><path d="M 562 118 Q 332.8 38 103.6 118" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="300.8" y="54.0" width="64" height="22" fill="white"/><text x="332.8" y="72.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">: 800</text></g><g id="b1u" class="sichtbar" style="opacity:0"><path d="M 562 252 Q 332.8 312 103.6 252" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="300.8" y="284.0" width="64" height="22" fill="white"/><text x="332.8" y="300.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">: 800</text></g><g id="b2o" class="sichtbar" style="opacity:0"><path d="M 103.6 118 Q 392.8 -6 682.0 118" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="472.4799999999999" y="41.91999999999999" width="72" height="22" fill="white"/><text x="508.4799999999999" y="59.91999999999999" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">· 1000</text></g><g id="b2u" class="sichtbar" style="opacity:0"><path d="M 103.6 252 Q 392.8 352 682.0 252" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="472.4799999999999" y="296.0" width="72" height="22" fill="white"/><text x="508.4799999999999" y="312.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">· 1000</text></g></svg></div>
+  <div class="cap" id="cap"></div>
+  <div class="tafel"><div class="z">&nbsp;</div>
+    <div class="z">&nbsp;</div>
+    <div class="z">100 : 800 = 0,125</div>
+    <div class="z">0,125 · 1000 = 125</div>
+    <div class="z">125 % − 100 % = 25 %</div></div>
+  <div class="du" id="du"><b>Jetzt du:</b> Schreibe bei deiner Aufgabe zuerst das ältere Jahr unter 100 %. Rechne dann runter auf 1 und hoch auf den neuen Wert. Vergleiche am Ende mit 100 %.</div>
+</main>
+<footer>Fehling · P.2 Veränderung in Prozent · Tipp</footer>
+<script>
+
+function bildZustand(k){const on=(id,b)=>document.getElementById(id).style.opacity=b?1:0;
+ on("dran",k>=2);on("q",k>=2&&k<4);on("eins",k>=3);on("u1",k>=3);on("b1o",k>=3);on("b1u",k>=3);on("b2o",k>=4);on("b2u",k>=4);on("p125",k>=4);}
+
+
+"use strict";
+const S=[["", "Zuerst die Frage: Welches Jahr ist die 100 %? Das ältere Jahr – von dort aus wächst die Zahl. Also stehen die 800 Eis von 2024 unter 100.", false], ["", "2025 sind es mehr Eis. Der Streifen wird länger als 100 %. Die 1000 stehen am Ende, oben steht das „?“.", true], ["100 : 800 = 0,125", "Runter auf 1 Eis: geteilt durch 800 – oben und unten. Das Ergebnis lässt du im Taschenrechner stehen.", true], ["0,125 · 1000 = 125", "Hoch auf 1000 Eis: mal 1000 – oben und unten. Der neue Wert sind 125 %.", true], ["125 % − 100 % = 25 %", "Vergleiche mit 100 %: Es sind 25 % mehr als 2024.", false]];
+const cap=document.getElementById("cap"),du=document.getElementById("du"),Z=[...document.querySelectorAll(".z")],pb=document.getElementById("pause");
+let n=0,timer=null,steht=false;
+const lese=t=>1500+80*t.length;            // Lesezeit nach Textlänge (Regel 16.10.2026)
+function zustand(k){if(typeof bildZustand==="function")bildZustand(k);}
+function zeig(){
+  const s=S[n-1];cap.textContent=s?s[1]:"Tippe auf ▶ Abspielen.";
+  Z.forEach((z,i)=>{z.classList.toggle("da",i<n&&S[i][0]!=="");z.classList.toggle("neu",i===n-1);});
+  zustand(n);du.classList.toggle("da",n>=S.length);
+}
+function weiter(){if(steht)return;if(n<S.length){n++;zeig();timer=setTimeout(weiter,lese(S[n-1][1])+(S[n-1][2]?1400:0));}else pb.disabled=true;}
+function start(){clearTimeout(timer);steht=false;pb.disabled=false;pb.textContent="⏸ Pause";n=0;zeig();timer=setTimeout(weiter,500);}
+document.getElementById("play").onclick=start;
+pb.onclick=()=>{steht=!steht;pb.textContent=steht?"▶ Weiter":"⏸ Pause";clearTimeout(timer);if(!steht)weiter();};
+zeig();
+
+</script>
+</body>
+</html>
