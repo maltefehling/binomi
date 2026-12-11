@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treppe am Kanu</title>
+<!-- III.2 Beamer-Animation (11.12.2026, nur Lehrerfassung): Treppe wandert die Gerade y = 6 · x hoch – jede Stufe 1 nach rechts (blau), 6 nach oben (orange).
+     Dann Zwischenpunkte 30 min und 3,5 h auf der Geraden. Dann Kontrast Emmas Akku (III.1): ungleiche Stufen → Knicke.
+     Läuft von selbst, Pause-Knopf, Lesezeit 1,5 s + 80 ms je Zeichen. Wiederholt nur, was die Schüler schon eingetragen haben. -->
+<style>
+  :root{--ink:#1b2a3a;--acc:#1f4e79;--bg:#f4f7fb;--line:#c9d6e5}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  header{padding:10px 18px;background:var(--acc);color:#fff;display:flex;justify-content:space-between;align-items:center} header h1{margin:0;font-size:24px}
+  main{max-width:1100px;margin:0 auto;padding:12px 18px}
+  .buehne{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+  svg{display:block;width:100%;height:auto;max-height:68vh}
+  .text{min-height:80px;font-size:28px;line-height:1.35;background:#eef3fa;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+  button{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Treppe am Kanu „Seeblick“</h1><div><button id="pause">⏸ Pause</button> <button id="neu">↺ Nochmal</button></div></header>
+<main>
+  <div class="buehne"><svg id="bild" viewBox="0 0 1000 560"></svg></div>
+  <div class="text" id="text">Die Animation startet gleich.</div>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg",S=document.getElementById("bild"),text=document.getElementById("text");
+const XC="#1565c0",YC="#2e7d32",MC="#e07b00",G="#1f4e79",KARO="#dfe6ee";
+let pausiert=false,lauf=0;
+const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf;(function t(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;r<=0?res():requestAnimationFrame(t);})(last);});
+const lies=t=>1500+80*t.replace(/<[^>]+>/g,"").length;
+async function sage(t){text.innerHTML=t;await warte(lies(t));}
+const mk=(n,a,t,p=S)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e;};
+async function linie(x1,y1,x2,y2,farbe,w=5,ms=600){const l=mk("line",{x1,y1,x2:x1,y2:y1,stroke:farbe,"stroke-width":w,"stroke-linecap":"round"});
+  const t0=performance.now();let gel=0,last=t0;const id=lauf;
+  await new Promise(res=>{(function f(n){if(id!==lauf)return res();if(!pausiert)gel+=n-last;last=n;const q=Math.min(1,gel/ms);
+    l.setAttribute("x2",x1+(x2-x1)*q);l.setAttribute("y2",y1+(y2-y1)*q);q<1?requestAnimationFrame(f):res();})(t0);});return l;}
+// Koordinatensystem (links): x 0 … 5 h, y 0 … 30 €
+const O={x:90,y:500},EX=88,EY=14;   // 1 h = 88 px, 1 € = 14 px (6 € = 84 px ≈ 1 h → wie im Heft)
+const X=v=>O.x+v*EX,Y=v=>O.y-v*EY;
+function ks(){
+  for(let v=0;v<=5.5;v+=.5)mk("line",{x1:X(v),y1:Y(0),x2:X(v),y2:Y(33),stroke:KARO,"stroke-width":1});
+  for(let v=0;v<=33;v+=3)mk("line",{x1:X(0),y1:Y(v),x2:X(5.5),y2:Y(v),stroke:KARO,"stroke-width":1});
+  mk("line",{x1:X(0),y1:Y(0),x2:X(5.6),y2:Y(0),stroke:"#000","stroke-width":2.5});
+  mk("line",{x1:X(0),y1:Y(0),x2:X(0),y2:Y(34),stroke:"#000","stroke-width":2.5});
+  for(let v=1;v<=5;v++)mk("text",{x:X(v),y:Y(0)+28,"font-size":20,"text-anchor":"middle"},v);
+  for(let v=6;v<=30;v+=6)mk("text",{x:X(0)-12,y:Y(v)+7,"font-size":20,"text-anchor":"end"},v);
+  mk("text",{x:X(0)-12,y:Y(0)+24,"font-size":20,"text-anchor":"end"},"0");
+  mk("text",{x:X(5.6),y:Y(0)+54,"font-size":21,"font-weight":700,fill:XC,"text-anchor":"end"},"Zeit in h (x)");
+  mk("text",{x:X(0)+12,y:Y(34)+4,"font-size":21,"font-weight":700,fill:YC},"Preis in € (y)");
+}
+const kreuz=(px,py,f=G)=>{mk("line",{x1:px-9,y1:py-9,x2:px+9,y2:py+9,stroke:f,"stroke-width":4});mk("line",{x1:px-9,y1:py+9,x2:px+9,y2:py-9,stroke:f,"stroke-width":4});};
+// Emmas Akku (rechts, klein): Stufen je Stunde
+const E=[[8,100],[10,60],[12,50],[13,50],[14,80],[18,40]];
+const akku=t=>{for(let i=0;i<E.length-1;i++){const[a,p]=E[i],[b,q]=E[i+1];if(t>=a&&t<=b)return p+(q-p)*(t-a)/(b-a);}};
+const EO={x:650,y:470},EX2=31,EY2=3.3,AX=t=>EO.x+(t-8)*EX2,AY=p=>EO.y-p*EY2;
+async function spiel(){
+  lauf++;pausiert=false;document.getElementById("pause").textContent="⏸ Pause";S.innerHTML="";ks();
+  await sage("Das sind eure Punkte vom Kanu „Seeblick“: 6 € pro Stunde.");
+  for(let v=0;v<=5;v++){kreuz(X(v),Y(6*v));await warte(250);}
+  await sage("Wir gehen von Punkt zu Punkt. Erst <b style='color:#1565c0'>1 Stunde nach rechts</b> – das ist ein Schritt …");
+  await linie(X(0),Y(0),X(1),Y(0),XC);
+  mk("text",{x:X(.5),y:Y(0)-12,"font-size":20,"font-weight":800,fill:XC,"text-anchor":"middle"},"+1");
+  await sage("… dann <b style='color:#e07b00'>6 € nach oben</b> zum nächsten Punkt.");
+  await linie(X(1),Y(0),X(1),Y(6),MC);
+  mk("text",{x:X(1)+10,y:Y(3)+7,"font-size":20,"font-weight":800,fill:MC},"+6");
+  await sage("Und wieder: 1 nach rechts, 6 nach oben. Schaut auf die Stufen.");
+  for(let s=1;s<5;s++){await linie(X(s),Y(6*s),X(s+1),Y(6*s),XC,5,450);await linie(X(s+1),Y(6*s),X(s+1),Y(6*s+6),MC,5,450);
+    mk("text",{x:X(s+1)+10,y:Y(6*s+3)+7,"font-size":20,"font-weight":800,fill:MC},"+6");}
+  await sage("Alle Stufen sind <b>gleich groß</b>. Darum liegen alle Ecken auf einer Linie – einer <b>Geraden</b>.");
+  await linie(X(0),Y(0),X(5.4),Y(32.4),G,4,1400);
+  await sage("Und dazwischen? 30 Minuten kosten 3 €, 3,5 Stunden kosten 21 €.");
+  kreuz(X(.5),Y(3),"#c62828");kreuz(X(3.5),Y(21),"#c62828");
+  await sage("Beide Punkte liegen <b>genau auf der Geraden</b>. Weil minutengenau bezahlt wird, gibt es überall dazwischen einen Preis.");
+  await sage("Zum Vergleich: Emmas Akku vom letzten Mal.");
+  mk("rect",{x:600,y:40,width:390,height:480,fill:"#fff",stroke:"#c9d6e5","stroke-width":2,rx:12});
+  mk("text",{x:795,y:72,"font-size":22,"font-weight":800,fill:G,"text-anchor":"middle"},"Emmas Handy-Akku");
+  mk("line",{x1:AX(8),y1:AY(0),x2:AX(18.3),y2:AY(0),stroke:"#000","stroke-width":2});
+  mk("line",{x1:AX(8),y1:AY(0),x2:AX(8),y2:AY(105),stroke:"#000","stroke-width":2});
+  for(const t of [8,10,12,14,16,18])mk("text",{x:AX(t),y:AY(0)+24,"font-size":17,"text-anchor":"middle"},t);
+  mk("text",{x:AX(18.3),y:AY(0)+46,"font-size":17,"font-weight":700,fill:XC,"text-anchor":"end"},"Uhrzeit (x)");
+  mk("text",{x:AX(8)+8,y:AY(105)+2,"font-size":17,"font-weight":700,fill:YC},"Akku in % (y)");
+  for(let t=8;t<18;t++){const a=akku(t),b=akku(t+1);
+    await linie(AX(t),AY(a),AX(t+1),AY(a),XC,4,220);await linie(AX(t+1),AY(a),AX(t+1),AY(b),MC,4,220);}
+  await sage("Hier sind die Stufen <b>verschieden groß</b>: mal 20 % weniger, mal 10 %, mal gar nichts, mal mehr.");
+  for(let i=0;i<E.length-1;i++)await linie(AX(E[i][0]),AY(E[i][1]),AX(E[i+1][0]),AY(E[i+1][1]),G,4,350);
+  await sage("Darum hat Emmas Schaubild <b>Knicke</b>. Beim Kanu kommt pro Schritt immer gleich viel dazu – darum ist es eine Gerade.");
+  text.innerHTML="<b>Gleich viel pro Schritt → gleiche Stufen → Gerade.</b>";
+}
+document.getElementById("pause").onclick=e=>{pausiert=!pausiert;e.target.textContent=pausiert?"▶ Weiter":"⏸ Pause";};
+document.getElementById("neu").onclick=spiel;
+ks();setTimeout(spiel,1500);
+</script>
+</body>
+</html>

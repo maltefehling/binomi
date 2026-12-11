@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tipp: Pfeile in der Wertetabelle</title>
+<!-- III.2 S. 2 ① (11.12.2026): läuft von selbst ab, Pause-Knopf, Lesezeit 1,5 s + 80 ms je Zeichen.
+     ANDERE Zahlen als im Skript (Kanu 6 €/h): Minigolf 3 € pro Runde, x = 0 … 4. Farbcode x blau, y grün, Änderung orange, Markierung gelb. -->
+<style>
+  :root{--ink:#1b2a3a;--acc:#1f4e79;--bg:#f4f7fb;--line:#c9d6e5;--lila:#6d4a9e;--x:#1565c0;--y:#2e7d32;--m:#e07b00;--mark:#fff3a6}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  header{padding:12px 16px;background:var(--lila);color:#fff} header h1{margin:0;font-size:21px}
+  main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+  .karte{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .achtung{font-size:16px;color:var(--lila);font-weight:700;margin-bottom:8px}
+  svg{display:block;width:100%;height:auto}
+  .text{min-height:70px;font-size:22px;line-height:1.4;background:#f1eaf8;border:1px solid #b79bd6;border-radius:12px;padding:10px 14px;margin:12px 0}
+  button{font:inherit;font-size:18px;font-weight:700;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+  button.haupt{background:var(--acc);color:#fff}
+</style>
+</head>
+<body>
+<header><h1>Tipp: Pfeile in der Wertetabelle</h1></header>
+<main>
+  <div class="karte">
+    <div class="achtung">Achtung: Beispiel mit anderen Zahlen als in deiner Aufgabe! Minigolf: 3 € pro Runde.</div>
+    <svg id="bild" viewBox="0 0 700 260"></svg>
+  </div>
+  <div class="text" id="text">Die Animation startet gleich von selbst.</div>
+  <button class="haupt" id="pause">⏸ Pause</button> <button id="neu">↺ Nochmal</button>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg",S=document.getElementById("bild"),text=document.getElementById("text");
+const XC="#1565c0",YC="#2e7d32",MC="#e07b00";
+const LB=170,ZB=106,Y0=70,ZH=60,XS=[0,1,2,3,4];
+const mk=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;S.appendChild(e);return e;};
+const mitte=k=>LB+(k+.5)*ZB;
+let pausiert=false,lauf=0;
+const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf;(function t(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;r<=0?res():requestAnimationFrame(t);})(last);});
+const lies=t=>1500+80*t.replace(/<[^>]+>/g,"").length;
+async function sage(t){text.innerHTML=t;await warte(lies(t));}
+function tabelle(){
+  S.innerHTML="";
+  mk("defs",{}).innerHTML=`<marker id="pb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="${XC}"/></marker><marker id="po" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="${MC}"/></marker>`;
+  mk("rect",{x:4,y:Y0,width:LB-4,height:2*ZH,fill:"#f3f6fa"});
+  for(const yy of [Y0,Y0+ZH,Y0+2*ZH])mk("line",{x1:4,y1:yy,x2:LB+5*ZB,y2:yy,stroke:"#7a8a99","stroke-width":2});
+  mk("line",{x1:4,y1:Y0,x2:4,y2:Y0+2*ZH,stroke:"#7a8a99","stroke-width":2});
+  for(let k=0;k<=5;k++)mk("line",{x1:LB+k*ZB,y1:Y0,x2:LB+k*ZB,y2:Y0+2*ZH,stroke:"#7a8a99","stroke-width":2});
+  mk("text",{x:14,y:Y0+38,"font-size":21,"font-weight":700,fill:XC},"x: Runden");
+  mk("text",{x:14,y:Y0+ZH+38,"font-size":21,"font-weight":700,fill:YC},"y: Preis in €");
+  XS.forEach((v,k)=>mk("text",{x:mitte(k),y:Y0+40,"font-size":26,"font-weight":800,fill:XC,"text-anchor":"middle"},v));
+}
+function zelle(k,zeile){return mk("rect",{x:LB+k*ZB+3,y:Y0+zeile*ZH+3,width:ZB-6,height:ZH-6,fill:"#fff3a6",stroke:"#e0c200","stroke-width":3,rx:4});}
+function bogen(k,oben,txt,farbe){
+  const a=mitte(k)+14,b=mitte(k+1)-14,yy=oben?Y0-4:Y0+2*ZH+4,h=oben?-34:34;
+  mk("path",{d:`M${a},${yy} Q${(a+b)/2},${yy+h} ${b},${yy}`,fill:"none",stroke:farbe,"stroke-width":3,"marker-end":`url(#${oben?"pb":"po"})`});
+  mk("text",{x:(a+b)/2,y:oben?yy-30:yy+52,"font-size":22,"font-weight":800,fill:farbe,"text-anchor":"middle"},txt);
+}
+async function spiel(){
+  lauf++;pausiert=false;document.getElementById("pause").textContent="⏸ Pause";tabelle();
+  await sage("Oben stehen die <b style='color:#1565c0'>x-Werte</b>: die Runden. Darunter kommt der <b style='color:#2e7d32'>Preis</b>. Eine Runde kostet 3 €.");
+  for(let k=0;k<5;k++){
+    const m=zelle(k,1);const y=3*XS[k];
+    if(k<2)await sage(`${XS[k]} ${XS[k]===1?"Runde kostet":"Runden kosten"} ${XS[k]} · 3 € = <b style='color:#2e7d32'>${y} €</b>.`);else await warte(1200);
+    mk("text",{x:mitte(k),y:Y0+ZH+40,"font-size":26,"font-weight":800,fill:YC,"text-anchor":"middle"},y);m.remove();
+  }
+  await sage("Jetzt die Pfeile. Oben: Von einer Spalte zur nächsten wird x immer um 1 größer. Das ist <b style='color:#1565c0'>ein Schritt</b>.");
+  for(let k=0;k<4;k++){bogen(k,true,"+1",XC);await warte(500);}
+  await sage("Unten: Wie viel Euro kommen pro Schritt dazu? Von 0 auf 3 – das sind <b style='color:#e07b00'>+3</b>.");
+  bogen(0,false,"+3",MC);await warte(900);
+  await sage("Von 3 auf 6: wieder <b style='color:#e07b00'>+3</b>. Und so weiter.");
+  for(let k=1;k<4;k++){bogen(k,false,"+3",MC);await warte(700);}
+  await sage("Pro Schritt kommt immer <b style='color:#e07b00'>gleich viel</b> dazu: so viel, wie eine Runde kostet.");
+  text.innerHTML="<b>Jetzt du:</b> Mach es beim Kanu genauso. Wie viel Euro kommen dort pro Schritt (1 Stunde mehr) dazu?";
+}
+document.getElementById("pause").onclick=e=>{pausiert=!pausiert;e.target.textContent=pausiert?"▶ Weiter":"⏸ Pause";};
+document.getElementById("neu").onclick=spiel;
+tabelle();setTimeout(spiel,1200);
+</script>
+</body>
+</html>
