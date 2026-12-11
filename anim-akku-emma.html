@@ -25,6 +25,7 @@
   .knoepfe{display:flex;gap:12px;flex-wrap:wrap}
   button{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
   button.haupt{background:var(--acc);color:#fff}
+  .balken{height:8px;background:#e3e9f1;border-radius:4px;margin:-6px 0 12px;overflow:hidden}.balken div{height:100%;width:0;background:#1f4e79}
 </style>
 </head>
 <body>
@@ -35,7 +36,8 @@
     <svg id="sb" viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
   <div class="text" id="text">Tippe auf „▶ Abspielen“.</div>
-  <div class="knoepfe"><button class="haupt" id="los">▶ Abspielen</button><button id="pause" disabled>⏸ Pause</button></div>
+  <div class="balken" title="läuft"><div id="balk"></div></div>
+  <div class="knoepfe"><button class="haupt" id="los">▶ Abspielen</button><button id="pause" disabled>⏸ Pause</button><button id="skip">⏭ Weiter</button></div>
 </main>
 <script>
 const D=[[8,100],[10,60],[12,50],[13,50],[14,80],[18,40]];
@@ -59,8 +61,10 @@ function grund(){
 const uhr=document.getElementById("uhr"),fuell=document.getElementById("fuell"),proz=document.getElementById("proz"),text=document.getElementById("text");
 const losB=document.getElementById("los"),pauseB=document.getElementById("pause");
 let pausiert=false,lauf=0;
-const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf;(function tick(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;r<=0?res():requestAnimationFrame(tick);})(last);});
-const lies=t=>1500+80*t.replace(/<[^>]+>/g,"").length;
+let skip=false;
+const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf,b=document.getElementById("balk"),zeig=ms>=700;(function t(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;if(skip&&zeig){r=0;}if(zeig)b.style.width=(100*Math.max(0,1-r/ms))+"%";if(r<=0){skip=false;if(zeig)b.style.width="0%";res();}else requestAnimationFrame(t);})(last);});
+// Beamer (Malte 11.12.2026): Lehrkraft liest vor → kürzere Lesezeit; Balken zeigt, dass es läuft; ⏭ überspringt die Pause
+const lies=t=>800+45*t.replace(/<[^>]+>/g,"").length;
 async function sage(t,extra=0){text.innerHTML=t;await warte(lies(t)+extra);}
 function zeig(t,p,pts){
   const h=Math.floor(t),m=Math.round((t-h)*60)%60;uhr.textContent=h+":"+String(m).padStart(2,"0");
@@ -85,13 +89,13 @@ async function spiel(){
   grund();const pts=[[8,100]];zeig(8,100,[]);
   xt.setAttribute("font-size",26);await sage("Nach <b>rechts</b> läuft die <b>Uhrzeit</b>. Das ist die <b style='color:#1565c0'>x-Achse</b> (blau).");xt.setAttribute("font-size",20);
   yt.setAttribute("font-size",26);await sage("Nach <b>oben</b> steht, wie voll der <b>Akku</b> ist. Das ist die <b style='color:#2e7d32'>y-Achse</b> (grün).");yt.setAttribute("font-size",20);
-  await sage("Um 8 Uhr ist Emmas Handy ganz voll. Der dicke Punkt mit gelbem Rand zeigt den Akku – und läuft mit der Uhr nach rechts.");
+  text.innerHTML="Um 8 Uhr ist Emmas Handy ganz voll. Der dicke Punkt mit gelbem Rand zeigt den Akku – und läuft mit der Uhr nach rechts.";await warte(1500);   // Punkt startet, während der Satz noch steht
   await fahre(D[0],D[1],pts);
   hilfslinien(10,60,'( <tspan fill="#1565c0">10</tspan> | <tspan fill="#2e7d32">60</tspan> )');
   await sage("Halt! Es ist <b style='color:#1565c0'>10 Uhr</b> – der Akku hat noch <b style='color:#2e7d32'>60 %</b>.",400);
   await sage("Erst die Uhrzeit (x), dann der Akku (y): Der Punkt heißt <b>( <span style='color:#1565c0'>10</span> | <span style='color:#2e7d32'>60</span> )</b>.",400);
   hilf.innerHTML="";
-  await sage("Schau weiter zu: Wie bewegt sich der Punkt, wenn sich der Akku verändert?");
+  text.innerHTML="Schau weiter zu: Wie bewegt sich der Punkt, wenn sich der Akku verändert?";await warte(1000);
   for(let i=1;i<D.length-1;i++)await fahre(D[i],D[i+1],pts);
   await sage("Um 18 Uhr ist Emmas Tag zu Ende. Die Linie, die der Punkt gezeichnet hat, heißt <b>Schaubild</b>.");
   text.innerHTML="<b>Jetzt du:</b> Lies im Skript an Emmas Schaubild ab und löse die Aufgaben.";pauseB.disabled=true;
@@ -99,6 +103,7 @@ async function spiel(){
 losB.onclick=spiel;
 pauseB.onclick=()=>{pausiert=!pausiert;pauseB.textContent=pausiert?"▶ Weiter":"⏸ Pause";};
 grund();zeig(8,100,[]);
+document.getElementById("skip").onclick=()=>{skip=true;};
 </script>
 </body>
 </html>

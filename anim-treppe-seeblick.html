@@ -17,20 +17,24 @@
   svg{display:block;width:100%;height:auto;max-height:68vh}
   .text{min-height:80px;font-size:28px;line-height:1.35;background:#eef3fa;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
   button{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+  .balken{height:8px;background:#e3e9f1;border-radius:4px;margin:-6px 0 12px;overflow:hidden}.balken div{height:100%;width:0;background:#1f4e79}
 </style>
 </head>
 <body>
-<header><h1>Treppe am Kanu „Seeblick“</h1><div><button id="pause">⏸ Pause</button> <button id="neu">↺ Nochmal</button></div></header>
+<header><h1>Treppe am Kanu „Seeblick“</h1><div><button id="pause">⏸ Pause</button> <button id="skip">⏭ Weiter</button> <button id="neu">↺ Nochmal</button></div></header>
 <main>
   <div class="buehne"><svg id="bild" viewBox="0 0 1000 560"></svg></div>
   <div class="text" id="text">Die Animation startet gleich.</div>
+  <div class="balken" title="läuft"><div id="balk"></div></div>
 </main>
 <script>
 const NS="http://www.w3.org/2000/svg",S=document.getElementById("bild"),text=document.getElementById("text");
 const XC="#1565c0",YC="#2e7d32",MC="#e07b00",G="#1f4e79",KARO="#dfe6ee";
 let pausiert=false,lauf=0;
-const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf;(function t(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;r<=0?res():requestAnimationFrame(t);})(last);});
-const lies=t=>1500+80*t.replace(/<[^>]+>/g,"").length;
+let skip=false;
+const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf,b=document.getElementById("balk"),zeig=ms>=700;(function t(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;if(skip&&zeig){r=0;}if(zeig)b.style.width=(100*Math.max(0,1-r/ms))+"%";if(r<=0){skip=false;if(zeig)b.style.width="0%";res();}else requestAnimationFrame(t);})(last);});
+// Beamer (Malte 11.12.2026): Lehrkraft liest vor → kürzere Lesezeit; Balken zeigt, dass es läuft; ⏭ überspringt die Pause
+const lies=t=>800+45*t.replace(/<[^>]+>/g,"").length;
 async function sage(t){text.innerHTML=t;await warte(lies(t));}
 const mk=(n,a,t,p=S)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e;};
 async function linie(x1,y1,x2,y2,farbe,w=5,ms=600){const l=mk("line",{x1,y1,x2:x1,y2:y1,stroke:farbe,"stroke-width":w,"stroke-linecap":"round"});
@@ -91,7 +95,8 @@ async function spiel(){
 }
 document.getElementById("pause").onclick=e=>{pausiert=!pausiert;e.target.textContent=pausiert?"▶ Weiter":"⏸ Pause";};
 document.getElementById("neu").onclick=spiel;
-ks();setTimeout(spiel,1500);
+ks();setTimeout(spiel,600);
+document.getElementById("skip").onclick=()=>{skip=true;};
 </script>
 </body>
 </html>
