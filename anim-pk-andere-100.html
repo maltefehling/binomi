@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animation: Gleich viele – aber eine andere 100 %</title>
+<!-- Prozent für die Prüfung (Kl. 10): Animation-Seite, gebaut mit tipp_pk_bau.py. -->
+<style>
+  :root{--tipp:#6d4a9e;--tippH:#f1eaf8;--tippL:#b79bd6;--ink:#1b2a3a;--muted:#5b6b7c;--bg:#f7f4fb;--line:#d8cce8;--a:#2e5d9f;--hl:#c0700f}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+  button{font:inherit;touch-action:manipulation}
+  header{padding:12px 16px;background:var(--tipp);color:#fff} header h1{font-size:20px;margin:0}
+  main{padding:12px 16px 24px;max-width:860px;margin:0 auto}
+  .start{font-size:19px;color:var(--tipp);font-weight:700;margin:4px 0 10px}
+  .knoepfe{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .knoepfe button{flex:1 1 150px;min-height:52px;border-radius:12px;font-size:18px;font-weight:700;border:2px solid var(--tipp);background:#fff;color:var(--tipp)}
+  .knoepfe button.haupt{background:var(--tipp);color:#fff}
+  .bild{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px}
+  .bild svg{width:100%;height:auto;display:block}
+  .cap{background:#fff;border:2px solid var(--tippL);border-radius:12px;padding:10px 14px;font-size:21px;line-height:1.45;min-height:64px;margin-bottom:10px}
+  .tafel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px;min-height:40px}
+  .z{font-size:27px;line-height:1.6;opacity:0;transition:opacity .6s;font-variant-numeric:tabular-nums}
+  .z.da{opacity:1} .z.neu{color:var(--tipp)}
+  .hl{color:var(--hl);font-weight:800}
+  .du{display:none;margin-top:14px;background:var(--tippH);border:1px solid var(--tippL);border-radius:12px;padding:10px 14px;font-size:19px;line-height:1.45}
+  .du.da{display:block}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:14px 0}
+  .geo,.sichtbar{transition:transform 1.4s ease, opacity .8s}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.15;margin:0 4px}
+  .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 6px}
+:root{--tipp:#1f4e79;--tippH:#e6eef7;--tippL:#a9c1e0;--bg:#f4f7fb;--line:#c9d6e3}</style>
+</head>
+<body>
+<header><h1>Animation: Gleich viele – aber eine andere 100 %</h1></header>
+<main>
+  <div class="start">Beispiel mit einfachen Zahlen:  Eine Bäckerei verkauft im Mai 100 Brezeln am Tag, im Juni nur 80, im Juli wieder 100. Ist es von Juni bis Juli genauso viel Prozent wie von Mai bis Juni?</div>
+  <div class="knoepfe"><button class="haupt" id="play">▶ Abspielen</button><button id="pause">⏸ Pause</button></div>
+  <div class="bild"><svg viewBox="0 0 760 420" aria-label="Zwei Streifen: 20 Brezeln sind 20 Prozent von 100, aber 25 Prozent von 80"><text x="8" y="88" text-anchor="start" font-size="14" font-weight="400" fill="#c0700f">in %</text><text x="8" y="166" text-anchor="start" font-size="14" font-weight="400" fill="#1b2a3a">Brezeln</text><rect x="120.0" y="100" width="500.0" height="44" fill="#8fc77f"/><g id="weg" class="sichtbar" style="opacity:0"><rect x="520.0" y="100" width="100.0" height="44" fill="#eef1f5"/><line x1="520.0" y1="100" x2="620.0" y2="144" stroke="#9aa6b2" stroke-width="2"/><line x1="520.0" y1="144" x2="620.0" y2="100" stroke="#9aa6b2" stroke-width="2"/></g><g id="tA" class="sichtbar" style="opacity:0"><line x1="220.0" y1="100" x2="220.0" y2="144" stroke="#3b4a5a" stroke-width="1.5"/><text x="220.0" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">20</text><line x1="320.0" y1="100" x2="320.0" y2="144" stroke="#3b4a5a" stroke-width="1.5"/><text x="320.0" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">40</text><line x1="420.0" y1="100" x2="420.0" y2="144" stroke="#3b4a5a" stroke-width="1.5"/><text x="420.0" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">60</text><line x1="520.0" y1="100" x2="520.0" y2="144" stroke="#3b4a5a" stroke-width="1.5"/><text x="520.0" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">80</text></g><rect x="120.0" y="100" width="500.0" height="44" fill="none" stroke="#3b4a5a" stroke-width="3"/><text x="120.0" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">0</text><text x="620.0" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#c0700f">100</text><text x="620.0" y="166" text-anchor="middle" font-size="19" font-weight="800" fill="#2e5d9f">100</text><text x="620.0" y="186" text-anchor="middle" font-size="14" font-weight="400" fill="#2e5d9f">(Mai)</text><text id="mA" class="sichtbar" style="opacity:0" x="570.0" y="129.0" text-anchor="middle" font-size="17" font-weight="800" fill="#5b6b7c">− 20 %</text><text id="j80" class="sichtbar" style="opacity:0" x="520.0" y="166" text-anchor="middle" font-size="19" font-weight="800" fill="#2e7d32">80</text><text id="j80b" class="sichtbar" style="opacity:0" x="520.0" y="186" text-anchor="middle" font-size="14" font-weight="400" fill="#2e7d32">(Juni)</text><text x="380" y="30" text-anchor="middle" font-size="18" font-weight="800" fill="#1b2a3a">Mai → Juni: Die 100 % sind 100 Brezeln</text><g id="lin" class="sichtbar" style="opacity:0"><line x1="120.0" y1="194" x2="120.0" y2="260" stroke="#6d4a9e" stroke-width="2" stroke-dasharray="6 5"/><line x1="520.0" y1="194" x2="520.0" y2="260" stroke="#6d4a9e" stroke-width="2" stroke-dasharray="6 5"/></g><g id="B" class="sichtbar" style="opacity:0"><rect x="150" y="206" width="460" height="30" fill="white"/><text x="380" y="228" text-anchor="middle" font-size="18" font-weight="800" fill="#1b2a3a">Juni → Juli: Jetzt sind die 100 % nur 80 Brezeln</text><text x="8" y="278" text-anchor="start" font-size="14" font-weight="400" fill="#c0700f">in %</text><text x="8" y="356" text-anchor="start" font-size="14" font-weight="400" fill="#1b2a3a">Brezeln</text><rect x="120.0" y="290" width="400.0" height="44" fill="#8fc77f"/><g id="dran" class="sichtbar" style="opacity:0"><rect x="520.0" y="290" width="100.0" height="44" fill="#f2c48d" stroke="#3b4a5a" stroke-width="3"/><text x="570.0" y="319.0" text-anchor="middle" font-size="17" font-weight="800" fill="#7a4a10">+ 25 %</text><text x="620.0" y="278" text-anchor="middle" font-size="18" font-weight="800" fill="#c0700f">125</text><text x="620.0" y="356" text-anchor="middle" font-size="19" font-weight="800" fill="#2e7d32">100</text><text x="620.0" y="376" text-anchor="middle" font-size="14" font-weight="400" fill="#2e7d32">(Juli)</text></g><g id="tB" class="sichtbar" style="opacity:0"><line x1="220.0" y1="290" x2="220.0" y2="334" stroke="#3b4a5a" stroke-width="1.5"/><text x="220.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">25</text><line x1="320.0" y1="290" x2="320.0" y2="334" stroke="#3b4a5a" stroke-width="1.5"/><text x="320.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">50</text><line x1="420.0" y1="290" x2="420.0" y2="334" stroke="#3b4a5a" stroke-width="1.5"/><text x="420.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">75</text></g><rect x="120.0" y="290" width="400.0" height="44" fill="none" stroke="#3b4a5a" stroke-width="3"/><text x="120.0" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#c0700f">0</text><text x="520.0" y="278" text-anchor="middle" font-size="18" font-weight="800" fill="#c0700f">100</text><text x="520.0" y="356" text-anchor="middle" font-size="19" font-weight="800" fill="#2e5d9f">80</text><text x="520.0" y="376" text-anchor="middle" font-size="14" font-weight="400" fill="#2e5d9f">(Juni)</text></g><g id="vgl" class="sichtbar" style="opacity:0"><rect x="517.0" y="97" width="106.0" height="50" fill="none" stroke="#6d4a9e" stroke-width="4"/><rect x="517.0" y="287" width="106.0" height="50" fill="none" stroke="#6d4a9e" stroke-width="4"/><text x="634.0" y="120.0" text-anchor="start" font-size="16" font-weight="800" fill="#6d4a9e">20 Brezeln</text><text x="634.0" y="140.0" text-anchor="start" font-size="15" font-weight="400" fill="#6d4a9e">= 1 von 5 Teilen</text><text x="634.0" y="310.0" text-anchor="start" font-size="16" font-weight="800" fill="#6d4a9e">20 Brezeln</text><text x="634.0" y="330.0" text-anchor="start" font-size="15" font-weight="400" fill="#6d4a9e">= 1 von 4 Teilen</text><text x="380" y="410" text-anchor="middle" font-size="17" font-weight="800" fill="#6d4a9e">Gleich viele Brezeln – aber das Ganze unten ist kleiner. Darum sind es mehr Prozent.</text></g></svg></div>
+  <div class="cap" id="cap"></div>
+  <div class="tafel"><div class="z">&nbsp;</div>
+    <div class="z">&nbsp;</div>
+    <div class="z">100 % − 20 % = 80 %</div>
+    <div class="z">&nbsp;</div>
+    <div class="z">&nbsp;</div>
+    <div class="z">100 % + 25 % = 125 %</div>
+    <div class="z">20 % weniger,  aber  25 % mehr</div></div>
+  <div class="du" id="du"><b>Jetzt du:</b> Prüfe Ninas Aussage mit ihren Zahlen: von 147 auf 122 und zurück auf 147. Welche Zahl ist jeweils die 100 %?</div>
+</main>
+<footer>Fehling · P.2 Veränderung in Prozent · Animation</footer>
+<script>
+
+function bildZustand(k){const on=(id,b)=>document.getElementById(id).style.opacity=b?1:0;
+ on("tA",k>=2);on("weg",k>=3);on("mA",k>=3);on("j80",k>=3);on("j80b",k>=3);on("lin",k>=4);on("B",k>=4);on("tB",k>=5);on("dran",k>=6);on("vgl",k>=7);}
+
+
+"use strict";
+const S=[["", "Mai → Juni: Der Mai ist der frühere Monat. Seine 100 Brezeln sind die 100 %.", false], ["", "Teile den Streifen in 5 gleiche Teile: Jeder Teil sind 20 Brezeln – und 20 %.", true], ["100 % − 20 % = 80 %", "Im Juni fehlt ein Teil: 20 Brezeln weniger. Das sind 20 % weniger.", true], ["", "Juni → Juli: Jetzt ist der Juni der frühere Monat. Seine 80 Brezeln sind die neue 100 %. Der Streifen ist kürzer – das Ganze ist kleiner geworden.", true], ["", "Teile die 80 Brezeln in 4 gleiche Teile: Jeder Teil sind wieder 20 Brezeln – aber jetzt 25 %.", true], ["100 % + 25 % = 125 %", "Im Juli kommen 20 Brezeln dazu – ein ganzer Teil. Das sind 25 % mehr.", true], ["20 % weniger,  aber  25 % mehr", "Vergleiche die lila Stücke: gleich viele Brezeln. Oben ist es 1 von 5 Teilen, unten 1 von 4 Teilen. Weil die 100 % kleiner sind, ist dasselbe Stück mehr Prozent.", true]];
+const cap=document.getElementById("cap"),du=document.getElementById("du"),Z=[...document.querySelectorAll(".z")],pb=document.getElementById("pause");
+let n=0,timer=null,steht=false;
+const lese=t=>1500+80*t.length;            // Lesezeit nach Textlänge (Regel 16.10.2026)
+function zustand(k){if(typeof bildZustand==="function")bildZustand(k);}
+function zeig(){
+  const s=S[n-1];cap.textContent=s?s[1]:"Tippe auf ▶ Abspielen.";
+  Z.forEach((z,i)=>{z.classList.toggle("da",i<n&&S[i][0]!=="");z.classList.toggle("neu",i===n-1);});
+  zustand(n);du.classList.toggle("da",n>=S.length);
+}
+function weiter(){if(steht)return;if(n<S.length){n++;zeig();timer=setTimeout(weiter,lese(S[n-1][1])+(S[n-1][2]?1400:0));}else pb.disabled=true;}
+function start(){clearTimeout(timer);steht=false;pb.disabled=false;pb.textContent="⏸ Pause";n=0;zeig();timer=setTimeout(weiter,500);}
+document.getElementById("play").onclick=start;
+pb.onclick=()=>{steht=!steht;pb.textContent=steht?"▶ Weiter":"⏸ Pause";clearTimeout(timer);if(!steht)weiter();};
+zeig();
+
+</script>
+</body>
+</html>
