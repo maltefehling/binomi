@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tipp: Wo ist die 100 %?</title>
+<!-- Prozent für die Prüfung (Kl. 10): Tipp-Seite, gebaut mit tipp_pk_bau.py. -->
+<style>
+  :root{--tipp:#6d4a9e;--tippH:#f1eaf8;--tippL:#b79bd6;--ink:#1b2a3a;--muted:#5b6b7c;--bg:#f7f4fb;--line:#d8cce8;--a:#2e5d9f;--hl:#c0700f}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+  button{font:inherit;touch-action:manipulation}
+  header{padding:12px 16px;background:var(--tipp);color:#fff} header h1{font-size:20px;margin:0}
+  main{padding:12px 16px 24px;max-width:860px;margin:0 auto}
+  .start{font-size:19px;color:var(--tipp);font-weight:700;margin:4px 0 10px}
+  .knoepfe{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .knoepfe button{flex:1 1 150px;min-height:52px;border-radius:12px;font-size:18px;font-weight:700;border:2px solid var(--tipp);background:#fff;color:var(--tipp)}
+  .knoepfe button.haupt{background:var(--tipp);color:#fff}
+  .bild{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:10px}
+  .bild svg{width:100%;height:auto;display:block}
+  .cap{background:#fff;border:2px solid var(--tippL);border-radius:12px;padding:10px 14px;font-size:21px;line-height:1.45;min-height:64px;margin-bottom:10px}
+  .tafel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px 16px;min-height:40px}
+  .z{font-size:27px;line-height:1.6;opacity:0;transition:opacity .6s;font-variant-numeric:tabular-nums}
+  .z.da{opacity:1} .z.neu{color:var(--tipp)}
+  .hl{color:var(--hl);font-weight:800}
+  .du{display:none;margin-top:14px;background:var(--tippH);border:1px solid var(--tippL);border-radius:12px;padding:10px 14px;font-size:19px;line-height:1.45}
+  .du.da{display:block}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:14px 0}
+  .geo,.sichtbar{transition:transform 1.4s ease, opacity .8s}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.15;margin:0 4px}
+  .fr>span:first-child{border-bottom:2px solid currentColor;padding:0 6px}
+</style>
+</head>
+<body>
+<header><h1>Tipp: Wo ist die 100 %?</h1></header>
+<main>
+  <div class="start">Beispiel mit anderen Zahlen:  Eine kleine Fähre hatte 2024 genau 2 000 Fahrgäste. 2025 waren es 20 % mehr. Erst rechnen wir vorwärts, dann rückwärts.</div>
+  <div class="knoepfe"><button class="haupt" id="play">▶ Abspielen</button><button id="pause">⏸ Pause</button></div>
+  <div class="bild"><svg viewBox="0 0 700 340" aria-label="Streifen: 2000 Fahrgäste sind 100 Prozent, 20 Prozent mehr sind 120 Prozent"><defs><marker id="pf6d4a9e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d4a9e"/></marker></defs><rect x="92" y="150" width="440" height="50" fill="#8fc77f"/><g id="dran" class="sichtbar" style="opacity:0"><rect x="532" y="150" width="88.0" height="50" fill="#f2c48d" stroke="#3b4a5a" stroke-width="3"/><text  x="620.0" y="140" text-anchor="middle" font-size="20" font-weight="800" fill="#c0700f">120</text></g><line id="eins" class="sichtbar" style="opacity:0" x1="111.8" y1="150" x2="111.8" y2="200" stroke="#3b4a5a" stroke-width="2.5"/><rect x="92" y="150" width="440" height="50" fill="none" stroke="#3b4a5a" stroke-width="3"/><text x="4" y="140" font-size="15" fill="#c0700f">in %</text><text x="4" y="222" font-size="15" fill="#1b2a3a">Fahrgäste</text><text  x="92" y="140" text-anchor="middle" font-size="17" font-weight="800" fill="#c0700f">0</text><text  x="532" y="140" text-anchor="middle" font-size="18" font-weight="800" fill="#c0700f">100</text><text x="532" y="246" text-anchor="middle" font-size="15" fill="#2e5d9f">(2024)</text><text id="a2000" class="sichtbar" style="opacity:0" x="532" y="222" text-anchor="middle" font-size="20" font-weight="800" fill="#2e5d9f">2 000</text><text id="q100" class="sichtbar" style="opacity:0" x="532" y="222" text-anchor="middle" font-size="20" font-weight="800" fill="#2e5d9f">?</text><text id="q120" class="sichtbar" style="opacity:0" x="620.0" y="222" text-anchor="middle" font-size="20" font-weight="800" fill="#2e7d32">?</text><text id="a2400" class="sichtbar" style="opacity:0" x="620.0" y="222" text-anchor="middle" font-size="20" font-weight="800" fill="#2e7d32">2 400</text><text id="j25" class="sichtbar" style="opacity:0" x="620.0" y="246" text-anchor="middle" font-size="15" fill="#2e7d32">(2025)</text><text id="o1" class="sichtbar" style="opacity:0" x="113.8" y="140" text-anchor="middle" font-size="16" font-weight="800" fill="#c0700f">1</text><text id="u20" class="sichtbar" style="opacity:0" x="113.8" y="222" text-anchor="middle" font-size="16" font-weight="800" fill="#1b2a3a">20</text><g id="b1o" class="sichtbar" style="opacity:0"><path d="M 532 118 Q 321.9 38 111.8 118" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="289.9" y="54.0" width="64" height="22" fill="white"/><text x="321.9" y="72.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">: 100</text></g><g id="b1u" class="sichtbar" style="opacity:0"><path d="M 532 252 Q 321.9 312 111.8 252" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="289.9" y="284.0" width="64" height="22" fill="white"/><text x="321.9" y="300.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">: 100</text></g><g id="b2o" class="sichtbar" style="opacity:0"><path d="M 111.8 118 Q 365.9 -6 620.0 118" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="435.53999999999996" y="41.91999999999999" width="64" height="22" fill="white"/><text x="467.53999999999996" y="59.91999999999999" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">· 120</text></g><g id="b2u" class="sichtbar" style="opacity:0"><path d="M 111.8 252 Q 365.9 352 620.0 252" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="435.53999999999996" y="296.0" width="64" height="22" fill="white"/><text x="467.53999999999996" y="312.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">· 120</text></g><g id="c1o" class="sichtbar" style="opacity:0"><path d="M 620.0 118 Q 365.9 -6 111.8 118" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="435.54" y="41.92" width="64" height="22" fill="white"/><text x="467.54" y="59.92" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">: 120</text></g><g id="c1u" class="sichtbar" style="opacity:0"><path d="M 620.0 252 Q 365.9 352 111.8 252" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="435.54" y="296.0" width="64" height="22" fill="white"/><text x="467.54" y="312.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">: 120</text></g><g id="c2o" class="sichtbar" style="opacity:0"><path d="M 111.8 118 Q 321.9 38 532 118" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="289.9" y="54.0" width="64" height="22" fill="white"/><text x="321.9" y="72.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">· 100</text></g><g id="c2u" class="sichtbar" style="opacity:0"><path d="M 111.8 252 Q 321.9 312 532 252" fill="none" stroke="#6d4a9e" stroke-width="3.5" marker-end="url(#pf6d4a9e)"/><rect x="289.9" y="284.0" width="64" height="22" fill="white"/><text x="321.9" y="300.0" text-anchor="middle" font-size="19" font-weight="800" fill="#6d4a9e">· 100</text></g></svg></div>
+  <div class="cap" id="cap"></div>
+  <div class="tafel"><div class="z">&nbsp;</div>
+    <div class="z">100 % + 20 % = 120 %</div>
+    <div class="z">2 000 : 100 = 20</div>
+    <div class="z">20 · 120 = 2 400</div>
+    <div class="z">&nbsp;</div>
+    <div class="z">2 400 : 120 = 20</div>
+    <div class="z">20 · 100 = 2 000</div></div>
+  <div class="du" id="du"><b>Jetzt du:</b> Frage bei deiner Aufgabe zuerst: Wo ist die 100 %? Ist die Zahl dort bekannt oder gesucht? Schreibe den bekannten Wert unter seine Prozentzahl und das „?“ an die andere Stelle.</div>
+</main>
+<footer>Fehling · P.3 Wo ist die 100 %? · Tipp</footer>
+<script>
+
+function bildZustand(k){const on=(id,b)=>document.getElementById(id).style.opacity=b?1:0;
+ on("a2000",k<5||k>=7);on("q100",k>=5&&k<7);on("dran",k>=2);on("j25",k>=2);on("q120",k>=2&&k<4);on("a2400",k>=4);
+ on("eins",k>=3);on("o1",k>=3);on("u20",k>=3);on("b1o",k>=3&&k<5);on("b1u",k>=3&&k<5);on("b2o",k==4);on("b2u",k==4);
+ on("c1o",k>=6);on("c1u",k>=6);on("c2o",k>=7);on("c2u",k>=7);}
+
+
+"use strict";
+const S=[["", "Zuerst die Frage: Wo ist die 100 %? Beim früheren Jahr 2024. Seine Zahl ist bekannt: 2 000 Fahrgäste stehen unter 100.", false], ["100 % + 20 % = 120 %", "20 % mehr: Der Streifen wird länger. 2025 gehört zu 120 %. Dort steht das „?“.", true], ["2 000 : 100 = 20", "Runter auf 1 %: geteilt durch 100 – oben und unten.", true], ["20 · 120 = 2 400", "Hoch auf 120 %: mal 120. 2025 waren es 2 400 Fahrgäste.", true], ["", "Jetzt umgekehrt: Du kennst nur die 2 400 von 2025. Die 100 % bleiben beim früheren Jahr 2024 – dort steht jetzt das „?“.", true], ["2 400 : 120 = 20", "Runter auf 1 %: Die 2 400 stehen unter 120. Also geteilt durch 120 – nicht durch 100!", true], ["20 · 100 = 2 000", "Hoch auf 100 %: mal 100. 2024 waren es 2 000 Fahrgäste – die Probe passt.", true]];
+const cap=document.getElementById("cap"),du=document.getElementById("du"),Z=[...document.querySelectorAll(".z")],pb=document.getElementById("pause");
+let n=0,timer=null,steht=false;
+const lese=t=>1500+80*t.length;            // Lesezeit nach Textlänge (Regel 16.10.2026)
+function zustand(k){if(typeof bildZustand==="function")bildZustand(k);}
+function zeig(){
+  const s=S[n-1];cap.textContent=s?s[1]:"Tippe auf ▶ Abspielen.";
+  Z.forEach((z,i)=>{z.classList.toggle("da",i<n&&S[i][0]!=="");z.classList.toggle("neu",i===n-1);});
+  zustand(n);du.classList.toggle("da",n>=S.length);
+}
+function weiter(){if(steht)return;if(n<S.length){n++;zeig();timer=setTimeout(weiter,lese(S[n-1][1])+(S[n-1][2]?1400:0));}else pb.disabled=true;}
+function start(){clearTimeout(timer);steht=false;pb.disabled=false;pb.textContent="⏸ Pause";n=0;zeig();timer=setTimeout(weiter,500);}
+document.getElementById("play").onclick=start;
+pb.onclick=()=>{steht=!steht;pb.textContent=steht?"▶ Weiter":"⏸ Pause";clearTimeout(timer);if(!steht)weiter();};
+zeig();
+
+</script>
+</body>
+</html>
