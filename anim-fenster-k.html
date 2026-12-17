@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animation: Zwei Fenster wachsen</title>
+<!-- III.1 Ähnlichkeit Kl. 9 RS (17.12.2026): Beamer und iPad. Links + gleich viel, rechts · k – die Scheiben zeigen die Verzerrung.
+     Nimmt keine Aufgabe aus „Jetzt du“ vorweg (nur das Fenster vom Einstieg, das die Klasse schon gerechnet hat).
+     Lesezeit je Satz: 1,5 s + 80 ms je Zeichen, Pause-Knopf. Farbcode: Original blau, Bild grün, k orange. -->
+<style>
+  :root{--ink:#1b2a3a;--acc:#1f4e79;--bg:#f4f7fb;--line:#c9d6e5;--o:#1565c0;--b:#2e7d32;--k:#e07b00;--plus:#6b6b6b}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  header{padding:12px 18px;background:var(--acc);color:#fff} header h1{margin:0;font-size:22px}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  .buehne{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}
+  svg{width:100%;height:auto;display:block}
+  .text{min-height:84px;margin:14px 0;font-size:24px;line-height:1.35;background:#fdf6ea;border:1px solid #fbd9a8;border-radius:12px;padding:12px 16px}
+  .knoepfe{display:flex;gap:12px;flex-wrap:wrap}
+  button{font:inherit;font-size:20px;font-weight:700;min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid var(--acc);background:#fff;color:var(--acc);cursor:pointer}
+  button.haupt{background:var(--acc);color:#fff}
+  button:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<header><h1>Zwei Fenster wachsen – „dazu“ oder „mal“?</h1></header>
+<main>
+  <div class="buehne"><svg id="sb" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="text" id="text">Tippe auf „▶ Abspielen“.</div>
+  <div class="knoepfe"><button class="haupt" id="los">▶ Abspielen</button><button id="pause" disabled>⏸ Pause</button></div>
+</main>
+<script>
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("sb");
+const S=2.4;                       // 1 cm Fenster = 2,4 px
+const BODEN=500, LX=250, RX=750;   // Fenster stehen unten, mittig über LX / RX
+const mk=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e;};
+const fmt=v=>(Math.round(v*10)/10).toString().replace(".",",");
+function fenster(cx,b,h,farbe,dick){
+  const x=cx-b*S/2,y=BODEN-h*S,w=b*S,hh=h*S,g=[];
+  g.push(mk("rect",{x,y,width:w,height:hh,fill:"#e8f1fa",stroke:farbe,"stroke-width":dick}));
+  g.push(mk("line",{x1:x+w/2,y1:y,x2:x+w/2,y2:y+hh,stroke:farbe,"stroke-width":dick*0.65}));
+  for(const j of [1,2])g.push(mk("line",{x1:x,y1:y+hh*j/3,x2:x+w,y2:y+hh*j/3,stroke:farbe,"stroke-width":dick*0.65}));
+  // Scheibe oben links markieren (zeigt: quadratisch oder nicht)
+  g.push(mk("rect",{x:x+3,y:y+3,width:w/2-6,height:hh/3-6,fill:"#fff3a6",opacity:.85}));
+  g.push(mk("text",{x:cx,y:BODEN+30,"font-size":22,"text-anchor":"middle"},fmt(b)+" cm breit"));
+  g.push(mk("text",{x:x+w+10,y:y+hh/2+8,"font-size":22},fmt(h)+" cm hoch"));
+  g.push(mk("text",{x:x+w/4,y:y+hh/6+7,"font-size":16,"text-anchor":"middle",fill:"#7a6500"},fmt(b/2)+" × "+fmt(h/3)));
+  return g;
+}
+let alt=[];
+function zeichne(bl,hl,br,hr,lt,rt){
+  svg.innerHTML="";
+  mk("line",{x1:20,y1:BODEN,x2:980,y2:BODEN,stroke:"#999","stroke-width":2});
+  mk("text",{x:LX,y:40,"font-size":26,"font-weight":800,"text-anchor":"middle",fill:"var(--plus)"},lt);
+  mk("text",{x:RX,y:40,"font-size":26,"font-weight":800,"text-anchor":"middle",fill:"var(--k)"},rt);
+  mk("line",{x1:500,y1:60,x2:500,y2:BODEN,stroke:"#d3dce6","stroke-width":2,"stroke-dasharray":"8 8"});
+  fenster(LX,bl,hl,bl===40?"var(--o)":"#555",4);
+  fenster(RX,br,hr,br===40?"var(--o)":"var(--b)",4);
+}
+const text=document.getElementById("text"),losB=document.getElementById("los"),pauseB=document.getElementById("pause");
+let pausiert=false,lauf=0;
+const warte=ms=>new Promise(res=>{let r=ms,last=performance.now();const id=lauf;(function t(n){if(id!==lauf)return;if(!pausiert)r-=n-last;last=n;r<=0?res():requestAnimationFrame(t);})(last);});
+const lies=t=>1500+80*t.replace(/<[^>]+>/g,"").length;
+async function sage(t){text.innerHTML=t;await warte(lies(t));}
+async function wachse(von,bis,ms,lt,rt){   // von/bis: [bl,hl,br,hr]
+  let r=0,last=performance.now();const id=lauf;
+  await new Promise(res=>{(function tick(n){if(id!==lauf)return;if(!pausiert)r+=n-last;last=n;const f=Math.min(1,r/ms),e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+    const v=von.map((a,i)=>a+(bis[i]-a)*e);zeichne(v[0],v[1],v[2],v[3],lt,rt);f<1?requestAnimationFrame(tick):res();})(last);});
+}
+async function spiel(){
+  lauf++;pausiert=false;pauseB.disabled=false;pauseB.textContent="⏸ Pause";losB.textContent="↺ Nochmal";
+  const L0="Original",R0="Original";
+  zeichne(40,60,40,60,L0,R0);
+  await sage("Zweimal dasselbe Original: <b>40 cm breit, 60 cm hoch</b>. Gelb markiert ist eine Scheibe: <b>20 cm × 20 cm</b> – ein Quadrat.");
+  await sage("Links bekommt jede Seite <b>gleich viel dazu</b>. Rechts wird jede Seite <b>mal dieselbe Zahl k</b> genommen.");
+  await wachse([40,60,40,60],[60,80,60,90],3500,"+ 20 cm","· 1,5");
+  await sage("Links: <b>+ 20 cm</b> → 60 cm × 80 cm. Rechts: <b>· 1,5</b> → 60 cm × 90 cm. Das ist Jonas' und Annas Fenster.");
+  await sage("Schau auf die gelbe Scheibe: Links ist sie <b>kein Quadrat mehr</b> (30 cm × 26,7 cm). Rechts schon: 30 cm × 30 cm.");
+  await wachse([60,80,60,90],[100,120,100,150],4500,"+ 60 cm","· 2,5");
+  await sage("Noch größer, wieder vom Original aus: links <b>+ 60 cm</b>, rechts <b>· 2,5</b>. Links wird das Fenster immer breiter und flacher.");
+  await sage("Rechts bleibt die Form gleich – nur die Größe ändert sich. Die Winkel bleiben rechte Winkel.");
+  await wachse([100,120,100,150],[30,50,20,30],4000,"− 10 cm","· 0,5");
+  await sage("Auch beim <b>Verkleinern</b> (vom Original aus): links − 10 cm → 30 cm × 50 cm, verzerrt. Rechts · 0,5 → 20 cm × 30 cm, die gleiche Form.");
+  await sage("<b>Maßstäblich</b> vergrößern oder verkleinern heißt: <b>jede Länge mal dieselbe Zahl k</b>.");
+  pauseB.disabled=true;
+}
+losB.onclick=spiel;
+pauseB.onclick=()=>{pausiert=!pausiert;pauseB.textContent=pausiert?"▶ Weiter":"⏸ Pause";};
+zeichne(40,60,40,60,"Original","Original");
+</script>
+</body>
+</html>
