@@ -32,7 +32,7 @@
 <script>
 const NS="http://www.w3.org/2000/svg",svg=document.getElementById("sb");
 const S=2.4;                       // 1 cm Fenster = 2,4 px
-const BODEN=500, LX=250, RX=750;   // Fenster stehen unten, mittig über LX / RX
+const BODEN=500, LX=240, RX=720;   // Fenster stehen unten, mittig über LX / RX
 const mk=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;svg.appendChild(e);return e;};
 const fmt=v=>(Math.round(v*10)/10).toString().replace(".",",");
 function fenster(cx,b,h,farbe,dick){
